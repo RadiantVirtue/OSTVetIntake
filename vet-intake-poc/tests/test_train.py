@@ -140,7 +140,7 @@ def test_quality_s3_matches_claims():
     assert q["reproducibility"]["identical"] and q["label_source"] == LABEL_SOURCE
     sel = q["selected_candidate"]
     assert q["reference_change"]["model_bundle_sha256"][sel]["changed"]
-    assert set(q["reference_change"]["lineage_diff_run1_vs_run3"][sel]["inputs_changed"]) <= {"clinical_reference_version", "dataset_manifest_sha256"}
+    assert set(q["reference_change"]["lineage_diff_run1_vs_run3"][sel]["inputs_changed"]) <= {"clinical_reference_version", "dataset_manifest_sha256", "dataset_content_sha256"}
     assert q["release_gate"]["demo_sets"]["n50"]["status"] == "BLOCKED"
     assert all(v["refused"] for v in q["registry"]["promotion_attempts"].values())
     assert q["registry"]["tags"]["gates_passed"] == "false"
@@ -184,3 +184,17 @@ def test_run_all_refuses_dirty_tree(monkeypatch):
     with pytest.raises(SystemExit) as e:
         run_all.main()
     assert "refusing to train" in str(e.value)
+
+
+@needs_data
+def test_content_hash_ignores_commit_and_layout(tmp_path):
+    """The manifest hash includes code_commit; the dataset content hash must not change with it, nor with parquet byte layout."""
+    from train.common import content_sha256
+    f = pd.read_parquet(SNAP / "features.parquet")
+    f.to_parquet(tmp_path / "x.parquet", index=False, compression="gzip")
+    assert content_sha256(f) == content_sha256(pd.read_parquet(tmp_path / "x.parquet"))
+    assert content_sha256(f) == content_sha256(f.sample(frac=1, random_state=1))
+    m = json.load(open(SNAP / "manifest.json"))
+    assert "code_commit" in m                                              # why the manifest hash moves with every commit
+    g = f.copy(); g.loc[g.index[0], "temp_dev_high"] = 9.0
+    assert content_sha256(g) != content_sha256(f)

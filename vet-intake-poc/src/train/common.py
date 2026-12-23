@@ -71,3 +71,9 @@ def code_state(root: Path | None = None) -> dict:
                 f = root / line[3:]
                 h.update(line.encode() + (f.read_bytes() if f.is_file() else b""))
     return {"commit": commit, "dirty": dirty, "diff_sha256": h.hexdigest() if dirty else ""}
+
+
+def content_sha256(df) -> str:
+    """Hash of the table's values, independent of parquet byte layout, writer metadata and any commit or timestamp."""
+    d = df.sort_values("assessment_id").reset_index(drop=True)
+    return sha256_bytes(d.to_csv(index=False, na_rep="<NA>").encode())

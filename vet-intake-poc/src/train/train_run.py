@@ -17,7 +17,7 @@ import pandas as pd
 from intake.common import ROOT
 
 from . import encode, models, rules, splits
-from .common import L1_ELIGIBLE, LABEL_SOURCE, canon, code_state, sha256_bytes, sha256_file
+from .common import L1_ELIGIBLE, LABEL_SOURCE, canon, code_state, content_sha256, sha256_bytes, sha256_file
 
 warnings.filterwarnings("ignore")
 FEATURE_SET, REPRESENTATION = "M2", "B"
@@ -87,7 +87,8 @@ def run(args) -> dict:
     code_commit = state["commit"]
     mlflow.set_tracking_uri(args.tracking_uri)
     mlflow.set_experiment(args.experiment)
-    summary = {"tag": args.tag, "selected": selected, "split_hash": split_hash, "split_info": sp_info,
+    content_sha = content_sha256(features)
+    summary = {"tag": args.tag, "dataset_content_sha256": content_sha, "selected": selected, "split_hash": split_hash, "split_info": sp_info,
                "label_file_sha256": sha256_file(args.labels), "dataset_manifest_sha256": manifest["manifest_sha256"],
                "clinical_reference_version": manifest["clinical_reference_version"], "candidates": {}}
 
@@ -101,7 +102,7 @@ def run(args) -> dict:
         bundle = sha256_bytes("\n".join(f"{k}:{v}" for k, v in sorted(hashes.items())).encode())
         with mlflow.start_run(run_name=f"{args.tag}-{name}") as r:
             mlflow.set_tags({"label_source": LABEL_SOURCE, "repro_run": args.tag, "candidate": name, "synthetic": "true"})
-            P = {"dataset_manifest_sha256": manifest["manifest_sha256"], "split_hash": split_hash, "label_file_sha256": summary["label_file_sha256"],
+            P = {"dataset_manifest_sha256": manifest["manifest_sha256"], "dataset_content_sha256": content_sha, "split_hash": split_hash, "label_file_sha256": summary["label_file_sha256"],
                  "code_commit": code_commit, "code_dirty": str(state["dirty"]).lower(), "code_diff_sha256": state["diff_sha256"], "lockfile_sha256": lock_sha, "clinical_reference_version": manifest["clinical_reference_version"],
                  "validated_input_sha256": args.validated_sha256, "feature_set": FEATURE_SET, "representation": REPRESENTATION,
                  "label_source": LABEL_SOURCE, "model_bundle_sha256": bundle, **params}

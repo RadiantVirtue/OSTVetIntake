@@ -19,7 +19,7 @@ from intake.common import ROOT, Paths
 from . import gate, registry, synth_labels
 from .common import LABEL_SOURCE, code_state, sha256_file
 
-INPUT_KEYS = ["dataset_manifest_sha256", "split_hash", "label_file_sha256", "code_commit", "code_dirty", "code_diff_sha256", "lockfile_sha256", "clinical_reference_version",
+INPUT_KEYS = ["dataset_manifest_sha256", "dataset_content_sha256", "split_hash", "label_file_sha256", "code_commit", "code_dirty", "code_diff_sha256", "lockfile_sha256", "clinical_reference_version",
               "validated_input_sha256", "feature_set", "representation", "label_source"]
 SEED_DEMO = 20260606
 
@@ -128,13 +128,14 @@ def main() -> None:
          "note": "Synthetic placeholder labels. No accuracy or other performance figure is computed for reporting.",
          "feature_set": "M2", "representation": "B", "selected_candidate": sel, "tracking_store": "local MLflow file store (managed MLflow in production)",
          "versions": {"lightgbm": lightgbm.__version__, "scikit-learn": sklearn.__version__, "numpy": np.__version__, "pandas": pd.__version__},
-         "inputs": {"dataset_manifest_sha256": r1["dataset_manifest_sha256"], "split_hash": r1["split_hash"], "label_file_sha256": r1["label_file_sha256"],
+         "inputs": {"dataset_manifest_sha256": r1["dataset_manifest_sha256"], "dataset_content_sha256": r1["dataset_content_sha256"], "split_hash": r1["split_hash"], "label_file_sha256": r1["label_file_sha256"],
                     "code_commit": state["commit"], "code_dirty": state["dirty"], "code_diff_sha256": state["diff_sha256"], "lockfile_sha256": sha256_file(ROOT / "requirements.txt"),
                     "clinical_reference_version": r1["clinical_reference_version"]},
          "splits": r1["split_info"],
          "reproducibility": {"identical": identical, "candidates": cmp12, "run_diff_run1_vs_run2": diff12},
          "reference_change": {"old_version": r1["clinical_reference_version"], "new_version": r3["clinical_reference_version"],
                               "old_dataset_manifest_sha256": r1["dataset_manifest_sha256"], "new_dataset_manifest_sha256": r3["dataset_manifest_sha256"],
+                              "old_dataset_content_sha256": r1["dataset_content_sha256"], "new_dataset_content_sha256": r3["dataset_content_sha256"],
                               "label_file_sha256_same": r1["label_file_sha256"] == r3["label_file_sha256"], "split_hash_same": r1["split_hash"] == r3["split_hash"],
                               "selected_new": r3["selected"],
                               "model_bundle_sha256": {k: {"before": r1["candidates"][k]["model_bundle_sha256"], "after": r3["candidates"][k]["model_bundle_sha256"],

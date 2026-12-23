@@ -13,7 +13,7 @@ def facts(q: dict) -> dict:
     return {
         "identical": q["reproducibility"]["identical"],
         "new_hash": rc["model_bundle_sha256"][sel]["changed"],
-        "lineage_isolated": inputs_changed <= {"clinical_reference_version", "dataset_manifest_sha256"} and "clinical_reference_version" in inputs_changed,
+        "lineage_isolated": inputs_changed <= {"clinical_reference_version", "dataset_manifest_sha256", "dataset_content_sha256"} and "clinical_reference_version" in inputs_changed,
         "both_real_test_sets_blocked": all(v["status"] == "BLOCKED" for v in real.values()),
         "refused": all(v["refused"] for v in att.values()),
         "clean_code_tree": not q["inputs"]["code_dirty"],
