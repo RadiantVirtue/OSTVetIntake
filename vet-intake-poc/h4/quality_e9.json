@@ -3,7 +3,7 @@
   "ci_method": "Wilson, z = 1.959964",
   "config_blob": "0111817d222711c9b87345812220829474073be3",
   "config_blob_matches_committed": true,
-  "config_commit": "111353503c21579ab2e85e33f31bd58bcf3fcf8b",
+  "config_commit": "53ad2311ac8737656468668cddf6f1609763302c",
   "config_file": "config/exploratory_h4_placements.yaml",
   "detection_grace_weeks": 1,
   "duration_weeks": 4,

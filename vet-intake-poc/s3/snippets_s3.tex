@@ -1,3 +1,6 @@
 % Generated from quality_s3.json by `make train`. Do not edit by hand.
 % Section 3.2 wording
-Using synthetic placeholder labels, retraining from the same snapshot produced byte-identical models; changing one reference interval produced a new model whose tracked lineage isolated the change. The release gate blocked a test set with 50 urgent cases as insufficient evidence, and the registry refused promotion without clinical approval. No performance is claimed.
+Using synthetic placeholder labels, retraining from the same snapshot produced byte-identical models; changing one reference interval produced a new model whose tracked lineage isolated the change. The release gate blocked both held-out test sets for insufficient evidence (34 and 9 urgent cases against a minimum of 150), and the registry refused promotion without passed gates or clinical approval. No performance is claimed.
+
+% Section 3.3 or 4.2 clause on how approval is enforced
+In this proof of concept the promotion rule is enforced by a wrapper function; in production it is enforced by registry permissions (for example a manual approval status that only the clinical governance role can set), not by client code.

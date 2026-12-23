@@ -2,10 +2,12 @@
  "feature_set": "M2",
  "inputs": {
   "clinical_reference_version": "0.1.0",
-  "code_commit": "111353503c21579ab2e85e33f31bd58bcf3fcf8b",
-  "dataset_manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+  "code_commit": "7d58fd353e8098ce67206592900f6e71b80fa144",
+  "code_diff_sha256": "",
+  "code_dirty": false,
+  "dataset_manifest_sha256": "86e53e7309aa265062447d06023d040500987a1b56e4be0ebd78ccd70f291b1f",
   "label_file_sha256": "bdce97e9a52e953e2535b462e9d9016bb6e6913b4d19a0ef9e487d8720896c4f",
-  "lockfile_sha256": "550fc1765763a222ce875ab322cccb8190d695cfb84a6d6cb3e3558e0101fac8",
+  "lockfile_sha256": "813292a1c63786f13ba24dcc271561a4f16a34abf6f3aeff216dfe4969dc2ef4",
   "split_hash": "e3b9bc984e66b9a6b35a1540aaf850146b00f0c17bb170a57a86a0a63f208726"
  },
  "label_source": "synthetic_placeholder",
@@ -69,9 +71,9 @@
     "changed": true
    }
   },
-  "new_dataset_manifest_sha256": "cb09551c6d9f0b5a683536a94807f7fd3769c85d5f16b584ed9355d67e10467a",
+  "new_dataset_manifest_sha256": "93407bb87f4be1d080a9eaff5f7d8a4fa667a1941cb313644ee4a3704ca721d7",
   "new_version": "0.2.0",
-  "old_dataset_manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+  "old_dataset_manifest_sha256": "86e53e7309aa265062447d06023d040500987a1b56e4be0ebd78ccd70f291b1f",
   "old_version": "0.1.0",
   "selected_new": "M2-B-GBM",
   "split_hash_same": true
@@ -246,7 +248,7 @@
  "tracking_store": "local MLflow file store (managed MLflow in production)",
  "versions": {
   "lightgbm": "4.5.0",
-  "numpy": "2.0.2",
+  "numpy": "2.1.3",
   "pandas": "2.2.3",
   "scikit-learn": "1.5.2"
  }

@@ -1462,9 +1462,9 @@
    ],
    "expected_rows_cats_rr_above_36": 123,
    "hash_changed": true,
-   "new_manifest_sha256": "cb09551c6d9f0b5a683536a94807f7fd3769c85d5f16b584ed9355d67e10467a",
+   "new_manifest_sha256": "93407bb87f4be1d080a9eaff5f7d8a4fa667a1941cb313644ee4a3704ca721d7",
    "new_version": "0.2.0",
-   "old_manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+   "old_manifest_sha256": "86e53e7309aa265062447d06023d040500987a1b56e4be0ebd78ccd70f291b1f",
    "old_version": "0.1.0",
    "only_rr_dev_columns_changed": true,
    "rows": 2869,
@@ -1472,8 +1472,8 @@
   },
   "reproducibility": {
    "identical": true,
-   "run1": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
-   "run2": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081"
+   "run1": "86e53e7309aa265062447d06023d040500987a1b56e4be0ebd78ccd70f291b1f",
+   "run2": "86e53e7309aa265062447d06023d040500987a1b56e4be0ebd78ccd70f291b1f"
   }
  },
  "e6_breed_fallback_dog_temperature": {
@@ -1730,7 +1730,7 @@
   },
   "holdout_config": {
    "file": "config/holdout_defects.yaml",
-   "last_commit": "63856063bd377f330535bd79f37a3554e1520cdb",
+   "last_commit": "53ad2311ac8737656468668cddf6f1609763302c",
    "replication_seed": 20260303,
    "seed": 20260202,
    "sha256": "6153bb0d15889685814afbb56a1036aa07baafc15f9d035904246b9fb0cf53d1"
@@ -1889,7 +1889,7 @@
   "ci_method": "Wilson, z = 1.959964",
   "config_blob": "0111817d222711c9b87345812220829474073be3",
   "config_blob_matches_committed": true,
-  "config_commit": "111353503c21579ab2e85e33f31bd58bcf3fcf8b",
+  "config_commit": "53ad2311ac8737656468668cddf6f1609763302c",
   "config_file": "config/exploratory_h4_placements.yaml",
   "detection_grace_weeks": 1,
   "duration_weeks": 4,
@@ -2058,7 +2058,7 @@
  "run": {
   "clinical_reference_version": "0.1.0",
   "dataset_id": "ds_poc_0001",
-  "manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+  "manifest_sha256": "86e53e7309aa265062447d06023d040500987a1b56e4be0ebd78ccd70f291b1f",
   "note": "Synthetic, Provet-shaped records. Engineering behaviour only: no clinical validity or performance claims.",
   "provet_connection": false,
   "synthetic": true
