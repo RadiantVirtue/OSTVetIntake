@@ -14,12 +14,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from intake.common import ROOT, Paths, git_commit
+from intake.common import ROOT, Paths
 
 from . import gate, registry, synth_labels
-from .common import LABEL_SOURCE, sha256_file
+from .common import LABEL_SOURCE, code_state, sha256_file
 
-INPUT_KEYS = ["dataset_manifest_sha256", "split_hash", "label_file_sha256", "code_commit", "lockfile_sha256", "clinical_reference_version",
+INPUT_KEYS = ["dataset_manifest_sha256", "split_hash", "label_file_sha256", "code_commit", "code_dirty", "code_diff_sha256", "lockfile_sha256", "clinical_reference_version",
               "validated_input_sha256", "feature_set", "representation", "label_source"]
 SEED_DEMO = 20260606
 
@@ -58,6 +58,12 @@ def _demo_sets(rec: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
 
 def main() -> None:
+    state = code_state()
+    if state["dirty"] and os.environ.get("TRAIN_ALLOW_DIRTY") != "1":
+        sys.exit("refusing to train: code or configuration has uncommitted changes, so the recorded code commit would not describe the code that "
+                 "trained the models. Commit first, or set TRAIN_ALLOW_DIRTY=1 to log dirty=true with a hash of the changes.")
+    # a commit landing mid-run must not look like non-reproducibility: every child process records this state
+    os.environ.update(INTAKE_CODE_COMMIT=state["commit"], INTAKE_CODE_DIRTY="1" if state["dirty"] else "0", INTAKE_CODE_DIFF_SHA256=state["diff_sha256"])
     paths = Paths()
     data, s3 = paths.data, ROOT / "s3"
     exp = data / "experiments" / "ref_0.2.0" / "data"
@@ -66,7 +72,6 @@ def main() -> None:
     for d in (data / "train", data / "mlruns", data / "labels", s3):
         shutil.rmtree(d, ignore_errors=True)
     s3.mkdir()
-    os.environ["INTAKE_CODE_COMMIT"] = git_commit()                     # a commit landing mid-run must not look like non-reproducibility
     uri = f"file:{data / 'mlruns'}"
     root = data / "train"
 
@@ -124,7 +129,7 @@ def main() -> None:
          "feature_set": "M2", "representation": "B", "selected_candidate": sel, "tracking_store": "local MLflow file store (managed MLflow in production)",
          "versions": {"lightgbm": lightgbm.__version__, "scikit-learn": sklearn.__version__, "numpy": np.__version__, "pandas": pd.__version__},
          "inputs": {"dataset_manifest_sha256": r1["dataset_manifest_sha256"], "split_hash": r1["split_hash"], "label_file_sha256": r1["label_file_sha256"],
-                    "code_commit": os.environ["INTAKE_CODE_COMMIT"], "lockfile_sha256": sha256_file(ROOT / "requirements.txt"),
+                    "code_commit": state["commit"], "code_dirty": state["dirty"], "code_diff_sha256": state["diff_sha256"], "lockfile_sha256": sha256_file(ROOT / "requirements.txt"),
                     "clinical_reference_version": r1["clinical_reference_version"]},
          "splits": r1["split_info"],
          "reproducibility": {"identical": identical, "candidates": cmp12, "run_diff_run1_vs_run2": diff12},

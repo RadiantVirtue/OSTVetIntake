@@ -14,10 +14,10 @@ import mlflow
 import numpy as np
 import pandas as pd
 
-from intake.common import ROOT, git_commit
+from intake.common import ROOT
 
 from . import encode, models, rules, splits
-from .common import L1_ELIGIBLE, LABEL_SOURCE, canon, sha256_bytes, sha256_file
+from .common import L1_ELIGIBLE, LABEL_SOURCE, canon, code_state, sha256_bytes, sha256_file
 
 warnings.filterwarnings("ignore")
 FEATURE_SET, REPRESENTATION = "M2", "B"
@@ -83,7 +83,8 @@ def run(args) -> dict:
     meta_common = {"label_source": LABEL_SOURCE, "feature_set": FEATURE_SET, "representation": REPRESENTATION, "columns": len(cols),
                    "clinical_reference_version": manifest["clinical_reference_version"]}
     lock_sha = sha256_file(ROOT / "requirements.txt")
-    code_commit = git_commit()
+    state = code_state()
+    code_commit = state["commit"]
     mlflow.set_tracking_uri(args.tracking_uri)
     mlflow.set_experiment(args.experiment)
     summary = {"tag": args.tag, "selected": selected, "split_hash": split_hash, "split_info": sp_info,
@@ -101,7 +102,7 @@ def run(args) -> dict:
         with mlflow.start_run(run_name=f"{args.tag}-{name}") as r:
             mlflow.set_tags({"label_source": LABEL_SOURCE, "repro_run": args.tag, "candidate": name, "synthetic": "true"})
             P = {"dataset_manifest_sha256": manifest["manifest_sha256"], "split_hash": split_hash, "label_file_sha256": summary["label_file_sha256"],
-                 "code_commit": code_commit, "lockfile_sha256": lock_sha, "clinical_reference_version": manifest["clinical_reference_version"],
+                 "code_commit": code_commit, "code_dirty": str(state["dirty"]).lower(), "code_diff_sha256": state["diff_sha256"], "lockfile_sha256": lock_sha, "clinical_reference_version": manifest["clinical_reference_version"],
                  "validated_input_sha256": args.validated_sha256, "feature_set": FEATURE_SET, "representation": REPRESENTATION,
                  "label_source": LABEL_SOURCE, "model_bundle_sha256": bundle, **params}
             P.update({f"artifact_sha256.{k}": v for k, v in hashes.items()})

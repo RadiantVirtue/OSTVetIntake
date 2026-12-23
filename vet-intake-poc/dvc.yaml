@@ -90,3 +90,19 @@ stages:
           cache: false
       - tables/table2_defects.tex:
           cache: false
+  train:                     # Section 3 PoC; order is explicit: report (reference-change experiment) -> train
+    cmd: PYTHONPATH=src python -m train.run_all
+    deps:
+      - src/train
+      - src/intake/common.py
+      - requirements.txt
+      - data/snapshots
+      - data/canonical/validated.parquet
+      - data/experiments
+      - data/reports/quality.json
+    outs:
+      - s3:
+          cache: false
+      - data/labels
+      - data/mlruns
+      - data/train

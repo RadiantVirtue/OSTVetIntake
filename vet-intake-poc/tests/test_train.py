@@ -123,7 +123,7 @@ def test_two_fresh_processes_give_identical_model_files(tmp_path):
         subprocess.run([sys.executable, "-m", "train.train_run", "--features", str(SNAP / "features.parquet"), "--manifest", str(SNAP / "manifest.json"),
                         "--labels", str(labels), "--out", str(out), "--tag", f"r{i}", "--tracking-uri", f"file:{tmp_path / 'mlruns'}",
                         "--experiment", "t", "--validated-sha256", val],
-                       check=True, cwd=ROOT, env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin", "INTAKE_CODE_COMMIT": "test"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                       check=True, cwd=ROOT, env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin", "INTAKE_CODE_COMMIT": "test", "INTAKE_CODE_DIRTY": "0"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         s = json.load(open(out / "summary.json"))
         hashes.append({k: v["artifact_sha256"] for k, v in s["candidates"].items()})
     assert hashes[0] == hashes[1] and hashes[0]["M2-B-GBM"] and hashes[0]["M2-B-LR"]
@@ -144,6 +144,7 @@ def test_quality_s3_matches_claims():
     assert q["release_gate"]["demo_sets"]["n50"]["status"] == "BLOCKED"
     assert all(v["refused"] for v in q["registry"]["promotion_attempts"].values())
     assert q["registry"]["tags"]["gates_passed"] == "false"
+    assert q["inputs"]["code_dirty"] is False and q["inputs"]["code_commit"] != "unknown"
     # no performance figures are stored: no metric-like keys anywhere in the report
     def keys(o):
         if isinstance(o, dict):
@@ -152,3 +153,34 @@ def test_quality_s3_matches_claims():
                 yield from keys(v)
     bad = {"accuracy", "auc", "recall", "precision", "coverage", "log_loss", "logloss", "f1"}
     assert not [k for k in keys(q) if any(b in k.replace("l3_recall", "") for b in bad)]
+
+
+def test_code_state_reports_dirty_and_hash(tmp_path):
+    from train.common import code_state
+    repo = tmp_path / "r"
+    (repo / "src").mkdir(parents=True)
+    run = lambda *a: subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True)
+    run("init", "-q"); run("config", "user.email", "t@t"); run("config", "user.name", "t")
+    (repo / "src" / "a.py").write_text("x = 1\n")
+    run("add", "."); run("commit", "-qm", "c")
+    clean = code_state(repo)
+    assert clean["dirty"] is False and clean["diff_sha256"] == ""
+    (repo / "src" / "a.py").write_text("x = 2\n")
+    d1 = code_state(repo)
+    assert d1["dirty"] and d1["diff_sha256"] and d1["commit"] == clean["commit"]
+    (repo / "src" / "new.py").write_text("y = 1\n")                      # untracked code also counts
+    assert code_state(repo)["diff_sha256"] != d1["diff_sha256"]
+    (repo / "outputs.txt").write_text("generated")                       # generated output outside code paths does not
+    (repo / "src" / "new.py").unlink(); (repo / "src" / "a.py").write_text("x = 1\n")
+    assert code_state(repo)["dirty"] is False
+
+
+def test_run_all_refuses_dirty_tree(monkeypatch):
+    from train import run_all
+    monkeypatch.delenv("TRAIN_ALLOW_DIRTY", raising=False)
+    for k in ("INTAKE_CODE_COMMIT", "INTAKE_CODE_DIRTY", "INTAKE_CODE_DIFF_SHA256"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(run_all, "code_state", lambda: {"commit": "abc", "dirty": True, "diff_sha256": "d"})
+    with pytest.raises(SystemExit) as e:
+        run_all.main()
+    assert "refusing to train" in str(e.value)
