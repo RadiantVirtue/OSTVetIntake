@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Detection of held-out defects not used to design the validation rules (synthetic data). All designed-for defects (8 types, $n = 3259$) were caught, confirming rule implementation. Layers beyond the row rules were designed before the results were seen; thresholds are proof-of-concept choices. A value can be caught by more than one layer. Replication on a second seed gave similar results; for the thermometer offset it shares the same practice and weeks and is not independent. The offset coincided with naturally low readings at that practice; detection across random placements is assessed in Section~4.3.}
+\label{tab:defects}
+\begin{tabular}{p{4.6cm}rrp{5.2cm}}
+\toprule
+Held-out defect (unit) & Injected & Caught & Layer that caught it (count) \\
+\midrule
+Weight in lb labelled kg (values) & 25 & 15 & Row rules (1); History check (13 of 13 eligible); Species bounds (2) \\
+Temperature digit swap (values) & 24 & 0 & None \\
+HR/RR swapped (assessments) & 9 & 9 & Cross-field check (9) \\
+Thermometer offset, one practice (weeks) & 4 & 0 & None \\
+Wrong-patient weight (values) & 5 & 4 & History check (2); Species bounds (3) \\
+Copy-forward vital signs (assessments) & 13 & 12 & History check (12) \\
+Near-boundary temperature (values) & 13 & 6 & Row rules (6) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,9 @@
+% Generated from quality.json by `make h4`. Do not edit by hand.
+% Section 2, Table tab:defects: H4 row unchanged. Replace the end of the caption with:
+Replication on a second seed gave similar results; for the thermometer offset it shares the same practice and weeks and is not independent. The offset coincided with naturally low readings at that practice; detection across random placements is assessed in Section~4.3.
+
+% Section 2.2 proof-of-concept paragraph, H4 clause:
+The pre-specified thermometer offset went undetected: it coincided with a period in which that practice already read up to 0.58\,\textdegree C below the others, so it masked rather than created a difference (detection across random placements is assessed in Section~4.3).
+
+% Section 4.3 (data-drift paragraph), exploratory; Table tab:drift is table_s4_drift.tex:
+In an exploratory analysis specified after the pre-registered result, a 0.6\,\textdegree C thermometer offset was injected at 50 randomly drawn four-week placements. With false alerts held to at most one per 100 practice-windows, the species-adjusted median monitor detected 50 of 50 placements (median 3 weeks) against 38 for the mean (Table~\ref{tab:drift}), whose calibrated threshold (0.40\,\textdegree C) is the existing production setting. At roughly eight readings per practice per week, small calibration shifts therefore take weeks rather than hours to detect, so the 24-hour drift-alert criterion in Table~1 applies to larger shifts; production monitoring should aggregate by device as well as by practice.

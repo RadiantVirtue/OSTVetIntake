@@ -1,0 +1,19 @@
+venom_code,term,group
+VPC-VAX,vaccination,cg01_preventive_routine
+VPC-CHK,health check,cg01_preventive_routine
+VPC-RCK,post-procedure recheck,cg02_post_procedure_recheck
+VPC-WGT,weight management,cg03_weight_nutrition
+VPC-VOM,vomiting,cg04_gastrointestinal
+VPC-VD,vomiting and diarrhoea,cg04_gastrointestinal
+VPC-RSP,respiratory signs,cg05_respiratory
+VPC-URI,urinary signs,cg06_urinary
+VPC-SKN,skin or ear problem,cg07_skin_ear
+VPC-EYE,eye problem,cg08_ocular
+VPC-LAM,lameness,cg09_musculoskeletal_lameness
+VPC-NEU,neurological signs,cg10_neurological
+VPC-UNW,general unwell,cg11_general_unwell
+VPC-WND,wound or trauma,cg12_wound_trauma
+VPC-DEN,dental or oral,cg13_dental_oral
+VPC-REP,reproductive,cg14_reproductive
+VPC-BEH,behavioural,cg15_behavioural
+VPC-OTH,other,cg16_other_unclassified

@@ -1,0 +1,10 @@
+# Life-stage thresholds in completed months (reference spec §11.5).
+# juvenile: age < juvenile_lt; young_adult: up to mature_from - 1; mature_adult: up to senior_from - 1; senior: >= senior_from.
+# senior_from = floor(0.75 * lifespan_years * 12) with SEED lifespans (spec §33 item 8).
+cat:          {juvenile_lt: 12, mature_from: 84, senior_from: 120}
+dog_toy:      {juvenile_lt: 9,  mature_from: 48, senior_from: 126}   # 14 y
+dog_small:    {juvenile_lt: 9,  mature_from: 48, senior_from: 126}   # 14 y
+dog_medium:   {juvenile_lt: 9,  mature_from: 48, senior_from: 117}   # 13 y
+dog_large:    {juvenile_lt: 12, mature_from: 48, senior_from: 108}   # 12 y
+dog_giant:    {juvenile_lt: 18, mature_from: 48, senior_from: 81}    # 9 y
+dog_unknown:  {juvenile_lt: 12, mature_from: 48, senior_from: 117}   # 13 y

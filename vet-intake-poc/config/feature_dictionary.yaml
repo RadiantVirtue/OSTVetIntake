@@ -1,0 +1,46 @@
+# Subset of reference spec §10 with burden scores (0 automatic, 1 history question, 2 observation, 3 measurement/scored).
+# poc: true = generated, mapped and standardised by the PoC. burden_min: lower bound where the spec gives a range (F11, F12 are '0-1';
+# `burden` holds the conservative upper value). Spec §10.9: engineered features need no extra entry, but they derive from raw features that do.
+# Sets (§12.3): M1 = original 13, M2 = 17, M3 = all. Engineered-feature sets follow their raw feature.
+features:
+  - {id: "F01", name: "species", source: "pms", burden: 0, sets: ["M1", "M2", "M3"], std: "S4", missing: "SCOPE", code: "SPECIES", type: "species", poc: true, values: ["dog", "cat"]}
+  - {id: "F02", name: "breed_group", source: "pms", burden: 0, sets: ["M1", "M2", "M3"], std: "S4", missing: "CAT", code: "BREED", type: "breed", poc: true}
+  - {id: "F03", name: "age_months", source: "pms", burden: 0, sets: ["M1", "M2", "M3"], std: "S5", missing: "NUM", code: "DOB", type: "date", poc: true}
+  - {id: "F04", name: "sex", source: "pms", burden: 0, sets: ["M1", "M2", "M3"], std: "S4", missing: "CAT", code: "SEX", type: "enum", poc: true, values: ["female", "male"]}
+  - {id: "F05", name: "neuter_status", source: "pms", burden: 0, sets: ["M3"], std: "S4", missing: "CAT", code: "NEUTERED", type: "neuter", poc: true, values: ["entire", "neutered"]}
+  - {id: "F06", name: "weight_kg", source: "exam", burden: 3, sets: ["M1", "M2", "M3"], std: "S5", missing: "NUM", code: "WEIGHT", type: "weight", poc: true}
+  - {id: "F07", name: "complaint_group", source: "history", burden: 1, sets: ["M1", "M2", "M3"], std: "S4", missing: "never", code: "REASON", type: "reason", poc: true}
+  - {id: "F08", name: "onset_band", source: "history", burden: 1, sets: ["M2", "M3"], std: "S5", missing: "CAT", code: "ONSET", applies: "except_cg01", type: "enum", poc: true, values: ["lt_24h", "d1_3", "d4_7", "w1_4", "gt_4w", "not_new"]}
+  - {id: "F09", name: "progression", source: "history", burden: 1, sets: ["M2", "M3"], std: "S4", missing: "CAT", code: "PROGRESSION", applies: "except_cg01", type: "enum", poc: true, values: ["unchanged", "improving", "worsening", "fluctuating"]}
+  - {id: "F10", name: "recurrence", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["no", "yes"]}
+  - {id: "F11", name: "active_condition", source: "pms", burden: 1, burden_min: 0, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["no", "yes"]}
+  - {id: "F12", name: "current_medication", source: "pms", burden: 1, burden_min: 0, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["no", "yes"]}
+  - {id: "F13", name: "recent_procedure_14d", source: "pms", burden: 0, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["no", "yes"]}
+  - {id: "F14", name: "appetite_change", source: "history", burden: 1, sets: ["M2", "M3"], std: "S4", missing: "CAT/CRIT", code: "APPETITE", applies: "except_cg01", type: "enum", poc: true, values: ["unchanged", "decreased", "absent", "increased"]}
+  - {id: "F15", name: "drinking_change", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["unchanged", "decreased", "increased"]}
+  - {id: "F16", name: "urination_change", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT/CRIT", type: "enum", poc: false, values: ["unchanged", "increased", "decreased", "straining", "none_produced"]}
+  - {id: "F17", name: "defaecation_change", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["unchanged", "reduced_or_absent", "straining", "other_change"]}
+  - {id: "F18", name: "activity_change", source: "history", burden: 1, sets: ["M2", "M3"], std: "S4", missing: "CAT", code: "ACTIVITY", applies: "except_cg01", type: "enum", poc: true, values: ["unchanged", "decreased", "increased"]}
+  - {id: "F19", name: "behaviour_change", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["unchanged", "changed"]}
+  - {id: "F20", name: "temperature_c", source: "exam", burden: 3, sets: ["M1", "M2", "M3"], std: "S1", missing: "NUM/CRIT", code: "TEMP", type: "temperature", poc: true}
+  - {id: "F21", name: "heart_rate_bpm", source: "exam", burden: 3, sets: ["M1", "M2", "M3"], std: "S1", missing: "NUM/CRIT", code: "HR", type: "numeric", poc: true}
+  - {id: "F22", name: "respiratory_rate_per_min", source: "exam", burden: 3, sets: ["M1", "M2", "M3"], std: "S1", missing: "NUM/CRIT", code: "RR", type: "numeric", poc: true}
+  - {id: "F23", name: "capillary_refill_s", source: "exam", burden: 2, sets: ["M3"], std: "S1", missing: "NUM/CRIT", code: "CRT", type: "numeric", poc: true}
+  - {id: "F24", name: "mobility", source: "exam", burden: 2, sets: ["M1", "M2", "M3"], std: "S4", missing: "CAT/CRIT", code: "MOBILITY", type: "enum", poc: true, values: ["normal", "reduced", "non_ambulatory"]}
+  - {id: "F25", name: "demeanour", source: "exam", burden: 2, sets: ["M1", "M2", "M3"], std: "S4", missing: "CRIT", code: "DEMEANOUR", type: "enum", poc: true, values: ["bar", "qar", "dull", "distressed"]}
+  - {id: "F26", name: "hydration", source: "exam", burden: 2, sets: ["M1", "M2", "M3"], std: "S4", missing: "CAT/CRIT", code: "HYDRATION", type: "enum", poc: true, values: ["euhydrated", "mild", "moderate", "severe"]}
+  - {id: "F27", name: "respiratory_effort", source: "exam", burden: 2, sets: ["M1", "M2", "M3"], std: "S4", missing: "CRIT", code: "RESP_EFFORT", type: "enum", poc: true, values: ["normal", "increased", "laboured"]}
+  - {id: "F28", name: "mucous_membrane_colour", source: "exam", burden: 2, sets: ["M3"], std: "S4", missing: "CRIT", type: "enum", poc: false, values: ["pink", "pale", "white", "cyanotic", "injected", "icteric", "grey"]}
+  - {id: "F29", name: "pulse_quality", source: "exam", burden: 2, sets: ["M3"], std: "S4", missing: "CAT", type: "enum", poc: false, values: ["normal", "weak_thready", "bounding", "absent"]}
+  - {id: "F30", name: "consciousness", source: "exam", burden: 2, sets: ["M3"], std: "S4", missing: "CRIT", type: "enum", poc: false, values: ["a", "v", "p", "u"]}
+  - {id: "F31", name: "pain", source: "exam", burden: 3, sets: ["M3"], std: "S3", missing: "CAT/CRIT", code: "PAIN", type: "pain", poc: true}
+  - {id: "F32", name: "body_condition_score", source: "exam", burden: 2, sets: ["M3"], std: "S1", missing: "NUM", code: "BCS", type: "bcs", poc: true}
+  - {id: "F33", name: "vomiting", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT/CRIT", type: "enum", poc: false, values: ["absent", "single", "repeated"]}
+  - {id: "F34", name: "diarrhoea", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT/CRIT", type: "enum", poc: false, values: ["absent", "present", "present_with_blood"]}
+  - {id: "F35", name: "coughing", source: "history", burden: 1, sets: ["M3"], std: "S4", missing: "CAT/CRIT", type: "enum", poc: false, values: ["absent", "present"]}
+  - {id: "E01", name: "temp_deviation", source: "derived", burden: 0, sets: ["M1", "M2", "M3"], std: "S1", missing: "-", type: "derived", poc: true}
+  - {id: "E02", name: "hr_deviation", source: "derived", burden: 0, sets: ["M1", "M2", "M3"], std: "S1", missing: "-", type: "derived", poc: true}
+  - {id: "E03", name: "rr_deviation", source: "derived", burden: 0, sets: ["M1", "M2", "M3"], std: "S1", missing: "-", type: "derived", poc: true}
+  - {id: "E04", name: "weight_change", source: "derived", burden: 0, sets: ["M1", "M2", "M3"], std: "S2", missing: "-", type: "derived", poc: true}
+  - {id: "E05", name: "bcs_deviation", source: "derived", burden: 0, sets: ["M3"], std: "S1", missing: "-", type: "derived", poc: true}
+  - {id: "E06", name: "crt_deviation", source: "derived", burden: 0, sets: ["M3"], std: "S1", missing: "-", type: "derived", poc: true}

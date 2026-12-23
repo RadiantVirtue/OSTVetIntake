@@ -1,0 +1,32 @@
+% Generated from quality.json by `make results`. Do not edit by hand.
+% Section 2.1 (capture burden)
+Of the 35 candidate features, 6 are read directly from the practice record and 2 are prefilled for confirmation; the remainder are 13 history questions and 14 examination findings, of which 5 require a measurement or scored instrument.%
+% Section 2.2 (reproducibility)
+Two clean runs produced identical snapshot hashes; changing one reference interval (0.1.0 $\rightarrow$ 0.2.0) changed the hash and altered only the 123 rows affected, in the respiratory-rate deviation column.
+% Section 2.2 (completeness at the cutoff; supports Figure 2 and the Table 1 Data row)
+At the prediction cutoff, completion is P1 95.2\% (record: 98.5\%), P2 95.2\% (record: 98.5\%), P3 94.7\% (record: 98.0\%), P4 80.3\% (record: 82.8\%), P5 85.1\% (record: 98.3\%). Suggested Table 1 Data row: $\geq 90\%$ completion of applicable required fields \emph{at the prediction cutoff}.
+% Section 2.2 text (about 150 words), filled from quality.json
+A proof of concept on synthetic, Provet-shaped records from five simulated practices tested the intake design; it demonstrates engineering behaviour, not clinical performance. Mapping resolved local codes and units, so one assessment gave identical canonical values at P2 and P3 while genuinely missing or late values stayed missing. Every designed-for defect was caught, but this only confirms implementation, so seven held-out defect types were injected without changing the rules (Table~\ref{tab:defects}). Row-level rules caught 7 of 89 affected values or assessments; history, cross-field and species checks caught 39 more. The pre-specified thermometer offset went undetected: it coincided with a period in which that practice already read up to 0.58\,\textdegree C below the others, so it masked rather than created a difference (detection across random placements is assessed in Section~4.3). A transposed temperature passed every check, showing why clinical audit remains necessary. Completeness separated format problems from genuine gaps (Figure~\ref{fig:completeness}): P4 remained at 82.8\% because its template lacks two fields. At the prediction cutoff, P5 fell from 98.3\% to 85.1\% because values were entered after consultations closed, so completion should be measured at the cutoff (P5 fell below 90\% in 75 of 79 weeks). Two clean runs produced identical snapshot hashes.
+% Table 1, Data row (Section 1)
+Data: $\geq 90\%$ completion of applicable required fields \emph{at the prediction cutoff}
+
+% Figure 1 environment (replaces the sources table; graphicx assumed)
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pipeline.pdf}
+\caption{Data generation pipeline from capture to training snapshot. Source shapes show the source type, with its arrival timing relative to the prediction cutoff (design assumptions, not measurements). Solid arrows carry features, dashed arrows labels, dotted arrows versioned clinical configuration; nodes tagged PoC were implemented on synthetic data.}
+\label{fig:pipeline}
+\end{figure*}
+
+% Cost of the extra layers (Section 2.2 or Table 2 discussion)
+The extra layers also cost review effort: outside the injected defects, the history check flagged 19 assessments (against 28 inside), the cross-field check 4, and the species bounds 0, so each added check should be weighed against alert fatigue. Animals under 18 months are excluded from the weight-change check because growth is expected.
+% Replication on a fresh seed (20260303), caught/injected: H1 11/25, H2 1/24, H3 9/9, H4 0/4, H5 4/5, H6 13/13, H7 7/13
+% Note for Table 2: 7 future dates of birth quarantined 21 assessments, because those animals had several visits.
+
+% Figure 2 environment (graphicx, booktabs, makecell and caption packages assumed)
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_completeness.pdf}
+\caption{Required-field completeness by simulated practice before and after mapping. Mapping removes format problems (diagonal hatch); remaining gaps (cross hatch) are genuinely missing and need template changes rather than code fixes. Diamonds mark the share present at the prediction cutoff.}
+\label{fig:completeness}
+\end{figure}

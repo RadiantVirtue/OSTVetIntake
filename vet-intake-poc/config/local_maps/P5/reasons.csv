@@ -1,0 +1,19 @@
+local_value,canonical_code
+Vaccine booster,VPC-VAX
+Annual check,VPC-CHK
+Recheck,VPC-RCK
+Weight mgmt,VPC-WGT
+Vomiting,VPC-VOM
+V&D,VPC-VD
+Cough/breathing,VPC-RSP
+Urinary,VPC-URI
+Itchy skin,VPC-SKN
+Eye,VPC-EYE
+Limping,VPC-LAM
+Seizure/neuro,VPC-NEU
+Off colour,VPC-UNW
+Injury,VPC-WND
+Teeth,VPC-DEN
+Breeding,VPC-REP
+Behaviour,VPC-BEH
+Other,VPC-OTH

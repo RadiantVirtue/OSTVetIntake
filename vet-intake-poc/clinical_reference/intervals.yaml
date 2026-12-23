@@ -1,0 +1,191 @@
+# Reference intervals, repository 0.1.0 (reference spec §11.2, §13.2).
+# All SEED values are level 6 (species). One clearly marked demonstration partition
+# (Labrador Retriever temperature) carries the SAME values as the species interval, so no
+# invented clinical value is introduced; it only exists to exercise the fallback chain.
+# approved_by / approved_at are placeholders for the PoC (no clinical approval has happened).
+- id: RI-TEMP-DOG-001
+  measure: temperature_c
+  species: dog
+  method: rectal
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 37.5
+  upper: 39.2
+  unit: degC
+  n_reference: null
+  derivation: seed_textbook
+  source: "MSD Veterinary Manual, Normal Rectal Temperature Ranges"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-TEMP-DOG-DEMO-LAB
+  measure: temperature_c
+  species: dog
+  method: rectal
+  context: in_clinic
+  partition: {level: breed, breed_code: VB-D-LAB}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 37.5            # DEMONSTRATION ONLY: identical to RI-TEMP-DOG-001
+  upper: 39.2
+  unit: degC
+  n_reference: null
+  derivation: demo_only
+  source: "PoC demonstration of the fallback chain; not a clinical interval"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-TEMP-CAT-001
+  measure: temperature_c
+  species: cat
+  method: rectal
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 38.1
+  upper: 39.2
+  unit: degC
+  n_reference: null
+  derivation: seed_textbook
+  source: "MSD Veterinary Manual"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-HR-DOG-001
+  measure: heart_rate_bpm
+  species: dog
+  method: auscultation
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [young_adult, mature_adult, senior]
+  lower: 60
+  upper: 160
+  unit: bpm
+  n_reference: null
+  derivation: seed_textbook
+  source: "SEED (textbook at-rest ranges widened for clinic stress)"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-HR-CAT-001
+  measure: heart_rate_bpm
+  species: cat
+  method: auscultation
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [young_adult, mature_adult, senior]
+  lower: 140
+  upper: 220
+  unit: bpm
+  n_reference: null
+  derivation: seed_textbook
+  source: "SEED (at-home 120-140 per MSD; in-clinic values higher)"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-RR-DOG-001
+  measure: respiratory_rate_per_min
+  species: dog
+  method: count
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [young_adult, mature_adult, senior]
+  lower: 18
+  upper: 34
+  unit: per_min
+  n_reference: null
+  derivation: seed_textbook
+  source: "MSD Veterinary Manual (not panting)"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-RR-CAT-001
+  measure: respiratory_rate_per_min
+  species: cat
+  method: count
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [young_adult, mature_adult, senior]
+  lower: 16
+  upper: 40
+  unit: per_min
+  n_reference: null
+  derivation: seed_textbook
+  source: "MSD Veterinary Manual"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-CRT-DOG-001
+  measure: capillary_refill_s
+  species: dog
+  method: oral_mucosa
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 1.0
+  upper: 2.0
+  unit: s
+  n_reference: null
+  derivation: seed_textbook
+  source: "SEED"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-CRT-CAT-001
+  measure: capillary_refill_s
+  species: cat
+  method: oral_mucosa
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 1.0
+  upper: 2.0
+  unit: s
+  n_reference: null
+  derivation: seed_textbook
+  source: "SEED"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-BCS-DOG-001
+  measure: bcs_9
+  species: dog
+  method: nine_point
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 4
+  upper: 5
+  unit: score
+  n_reference: null
+  derivation: seed_textbook
+  source: "WSAVA / MSD (ideal range)"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z
+
+- id: RI-BCS-CAT-001
+  measure: bcs_9
+  species: cat
+  method: nine_point
+  context: in_clinic
+  partition: {level: species}
+  life_stages: [juvenile, young_adult, mature_adult, senior]
+  lower: 5
+  upper: 5
+  unit: score
+  n_reference: null
+  derivation: seed_textbook
+  source: "WSAVA / MSD (ideal range)"
+  status: approved
+  approved_by: [poc-seed]
+  approved_at: 2026-12-20T00:00:00.000Z

@@ -1,0 +1,40 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+LABEL_SOURCE = "synthetic_placeholder"
+SALT = "vet-triage-split-v1"                     # reference spec 17.2
+SEED_LABELS = 20260505
+SEED_MODEL = 20260101
+LEVELS = ["L1", "L2", "REVIEW", "L3"]            # severity order (Appendix A)
+L1_ELIGIBLE = {"cg01_preventive_routine", "cg02_post_procedure_recheck", "cg03_weight_nutrition", "cg07_skin_ear", "cg13_dental_oral"}  # 7.4
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256_file(p: Path | str) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def canon(obj) -> str:
+    """Canonical JSON: sorted keys, compact separators, repr floats. Used for every model artifact so bytes are reproducible."""
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return (max(0.0, centre - half), min(1.0, centre + half))

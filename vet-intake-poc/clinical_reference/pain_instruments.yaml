@@ -1,0 +1,18 @@
+# Supported pain instruments (reference spec §11.3).
+cmps_sf:
+  species: [dog]
+  allowed_max: [24, 20]            # 20 when mobility cannot be assessed
+  intervention: {type: score_at_least, "24": 6, "20": 5}
+  source: "Reid et al. 2007"
+cmps_feline:
+  species: [cat]
+  allowed_max: [20]
+  intervention: {type: score_at_least, "20": 5}
+  source: "Reid et al. 2017"
+fgs:
+  species: [cat]
+  action_units: 5
+  min_units_scored: 4
+  allowed_max: [2, 4, 6, 8, 10]    # 2 x units scored (1-5); fewer than 4 units scored -> not_assessed (standardise)
+  intervention: {type: ratio_greater_than, ratio: 0.39}
+  source: "Evangelista et al. 2019"

@@ -1,0 +1,2066 @@
+{
+ "agreement_with_truth": {
+  "complaint_group": {
+   "compared": 3060,
+   "within_tolerance": 3060
+  },
+  "demeanour": {
+   "compared": 2177,
+   "within_tolerance": 2177
+  },
+  "heart_rate_bpm": {
+   "compared": 2744,
+   "within_tolerance": 2744
+  },
+  "hydration": {
+   "compared": 2173,
+   "within_tolerance": 2173
+  },
+  "mobility": {
+   "compared": 2749,
+   "within_tolerance": 2749
+  },
+  "respiratory_effort": {
+   "compared": 2750,
+   "within_tolerance": 2750
+  },
+  "respiratory_rate_per_min": {
+   "compared": 2488,
+   "within_tolerance": 2488
+  },
+  "sex": {
+   "compared": 3060,
+   "within_tolerance": 3060
+  },
+  "species": {
+   "compared": 3060,
+   "within_tolerance": 3060
+  },
+  "temperature_c": {
+   "compared": 2713,
+   "within_tolerance": 2713
+  },
+  "weight_kg": {
+   "compared": 2800,
+   "within_tolerance": 2800
+  }
+ },
+ "counts": {
+  "assessments": 3060,
+  "consultations": 3000,
+  "duplicate_events_dropped": 257,
+  "events_read": 7819,
+  "mapping_queue_entries": 6,
+  "observation_records": 64260,
+  "patients": 1500,
+  "practices": 5,
+  "quarantined_assessments": 191,
+  "quarantined_by_rule": {
+   "V002": 21,
+   "V004": 28,
+   "V005": 33,
+   "V006": 28,
+   "V007": 13,
+   "V010": 60,
+   "V011": 12
+  },
+  "snapshot_rows": 2869,
+  "stale_event_versions_skipped": 3062,
+  "weight_history_baselines": 1194
+ },
+ "e1_harmonisation": {
+  "P2": {
+   "Breed group": [
+    "Labrador Retriever",
+    "dog_large"
+   ],
+   "Hydration": [
+    "mild",
+    "mild"
+   ],
+   "Species": [
+    "dog",
+    "dog"
+   ],
+   "Temperature": [
+    "103.1 °F",
+    "39.5 °C"
+   ],
+   "Weight": [
+    "29400 g",
+    "29.40 kg"
+   ],
+   "assessment_id": "asm_zeba8e1bmf9c1ef4jvgh4dxrkr"
+  },
+  "P3": {
+   "Breed group": [
+    "Labrador Retriver",
+    "dog_large"
+   ],
+   "Hydration": [
+    "mild",
+    "mild"
+   ],
+   "Species": [
+    "Canine",
+    "dog"
+   ],
+   "Temperature": [
+    "39.5 °C",
+    "39.5 °C"
+   ],
+   "Weight": [
+    "29.40 kg",
+    "29.40 kg"
+   ],
+   "assessment_id": "asm_w7whxwyxqpatd0j5e5f0pktnh5"
+  },
+  "P5": {
+   "Breed group": [
+    "Labrador Retriever",
+    "dog_large"
+   ],
+   "Hydration": [
+    "mild",
+    "excluded (entered after cutoff)"
+   ],
+   "Species": [
+    "dog",
+    "dog"
+   ],
+   "Temperature": [
+    "39.5 auricular",
+    "not standardised"
+   ],
+   "Weight": [
+    "29.40 kg",
+    "29.40 kg"
+   ],
+   "assessment_id": "asm_c9kqbkkxm14sbjdscv6ep6swgh"
+  }
+ },
+ "e2_defects": {
+  "duplicate_event": {
+   "by_practice": {
+    "P1": {
+     "detected": 44,
+     "injected": 44
+    },
+    "P2": {
+     "detected": 46,
+     "injected": 46
+    },
+    "P3": {
+     "detected": 45,
+     "injected": 45
+    },
+    "P4": {
+     "detected": 46,
+     "injected": 46
+    },
+    "P5": {
+     "detected": 76,
+     "injected": 76
+    }
+   },
+   "detected": 257,
+   "flagged_not_injected": 0,
+   "handling": "Deduplicated by event id",
+   "injected": 257,
+   "label": "Duplicate webhook event",
+   "missed": 0,
+   "missed_records": []
+  },
+  "future_dob": {
+   "by_practice": {
+    "P2": {
+     "detected": 2,
+     "injected": 2
+    },
+    "P3": {
+     "detected": 3,
+     "injected": 3
+    },
+    "P5": {
+     "detected": 2,
+     "injected": 2
+    }
+   },
+   "detected": 7,
+   "flagged_not_injected": 0,
+   "handling": "Invalid (V002); case out of scope, quarantined",
+   "injected": 7,
+   "label": "Future date of birth",
+   "missed": 0,
+   "missed_records": []
+  },
+  "invalid_enum": {
+   "by_practice": {
+    "P3": {
+     "detected": 38,
+     "injected": 38
+    },
+    "P4": {
+     "detected": 26,
+     "injected": 26
+    }
+   },
+   "detected": 64,
+   "flagged_not_injected": 0,
+   "handling": "Invalid (V010); quarantined from training",
+   "injected": 64,
+   "label": "Invalid category value (P3, P4)",
+   "missed": 0,
+   "missed_records": []
+  },
+  "out_of_range": {
+   "by_practice": {
+    "P1": {
+     "detected": 22,
+     "injected": 22
+    },
+    "P2": {
+     "detected": 17,
+     "injected": 17
+    },
+    "P3": {
+     "detected": 23,
+     "injected": 23
+    },
+    "P4": {
+     "detected": 20,
+     "injected": 20
+    },
+    "P5": {
+     "detected": 20,
+     "injected": 20
+    }
+   },
+   "detected": 102,
+   "flagged_not_injected": 0,
+   "handling": "Invalid (V004--V007); quarantined from training",
+   "injected": 102,
+   "label": "Out-of-range vital sign",
+   "missed": 0,
+   "missed_records": []
+  },
+  "post_cutoff_entry": {
+   "by_practice": {
+    "P1": {
+     "detected": 358,
+     "injected": 358
+    },
+    "P2": {
+     "detected": 352,
+     "injected": 352
+    },
+    "P3": {
+     "detected": 354,
+     "injected": 354
+    },
+    "P4": {
+     "detected": 277,
+     "injected": 277
+    },
+    "P5": {
+     "detected": 1407,
+     "injected": 1407
+    }
+   },
+   "detected": 2748,
+   "flagged_not_injected": 0,
+   "handling": "Excluded from snapshot (V014)",
+   "injected": 2748,
+   "label": "Entry after prediction cutoff",
+   "missed": 0,
+   "missed_records": []
+  },
+  "two_animals_one_consult": {
+   "by_practice": {
+    "P1": {
+     "detected": 12,
+     "injected": 12
+    },
+    "P2": {
+     "detected": 12,
+     "injected": 12
+    },
+    "P3": {
+     "detected": 12,
+     "injected": 12
+    },
+    "P4": {
+     "detected": 12,
+     "injected": 12
+    },
+    "P5": {
+     "detected": 12,
+     "injected": 12
+    }
+   },
+   "detected": 60,
+   "flagged_not_injected": 0,
+   "handling": "Split into one assessment per animal",
+   "injected": 60,
+   "label": "Two animals in one consultation",
+   "missed": 0,
+   "missed_records": []
+  },
+  "unit_missing": {
+   "by_practice": {
+    "P2": {
+     "detected": 12,
+     "injected": 12
+    }
+   },
+   "detected": 12,
+   "flagged_not_injected": 0,
+   "handling": "Invalid (V011); quarantined from training",
+   "injected": 12,
+   "label": "Missing unit (P2 weights)",
+   "missed": 0,
+   "missed_records": []
+  },
+  "unmapped_breed": {
+   "by_practice": {
+    "P3": {
+     "detected": 9,
+     "injected": 9
+    }
+   },
+   "detected": 9,
+   "flagged_not_injected": 0,
+   "handling": "Breed group unknown; added to mapping queue",
+   "injected": 9,
+   "label": "Unmapped breed string (P3)",
+   "missed": 0,
+   "missed_records": []
+  }
+ },
+ "e3_completeness": {
+  "P1": {
+   "after_mapping": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F03": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F04": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F08": {
+      "missing": 11,
+      "present": 377,
+      "unusable": 0
+     },
+     "F09": {
+      "missing": 13,
+      "present": 375,
+      "unusable": 0
+     },
+     "F14": {
+      "missing": 4,
+      "present": 384,
+      "unusable": 0
+     },
+     "F18": {
+      "missing": 6,
+      "present": 382,
+      "unusable": 0
+     },
+     "F20": {
+      "missing": 14,
+      "present": 591,
+      "unusable": 7
+     },
+     "F21": {
+      "missing": 16,
+      "present": 587,
+      "unusable": 9
+     },
+     "F22": {
+      "missing": 11,
+      "present": 597,
+      "unusable": 4
+     },
+     "F24": {
+      "missing": 10,
+      "present": 602,
+      "unusable": 0
+     },
+     "F25": {
+      "missing": 14,
+      "present": 598,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 9,
+      "present": 603,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 18,
+      "present": 594,
+      "unusable": 0
+     }
+    },
+    "missing": 126,
+    "missing_pct": 1.33,
+    "present": 9362,
+    "present_pct": 98.46,
+    "slots": 9508,
+    "unusable": 20,
+    "unusable_pct": 0.21,
+    "unusable_reasons": {
+     "heart_rate_bpm # outside #": 9,
+     "respiratory_rate_per_min # outside #": 4,
+     "temperature_c # outside #": 7
+    }
+   },
+   "as_received": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F03": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F04": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F08": {
+      "missing": 11,
+      "present": 377,
+      "unusable": 0
+     },
+     "F09": {
+      "missing": 13,
+      "present": 375,
+      "unusable": 0
+     },
+     "F14": {
+      "missing": 4,
+      "present": 384,
+      "unusable": 0
+     },
+     "F18": {
+      "missing": 6,
+      "present": 382,
+      "unusable": 0
+     },
+     "F20": {
+      "missing": 14,
+      "present": 591,
+      "unusable": 7
+     },
+     "F21": {
+      "missing": 16,
+      "present": 587,
+      "unusable": 9
+     },
+     "F22": {
+      "missing": 11,
+      "present": 597,
+      "unusable": 4
+     },
+     "F24": {
+      "missing": 10,
+      "present": 602,
+      "unusable": 0
+     },
+     "F25": {
+      "missing": 14,
+      "present": 598,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 9,
+      "present": 603,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 18,
+      "present": 594,
+      "unusable": 0
+     }
+    },
+    "missing": 126,
+    "missing_pct": 1.33,
+    "present": 9362,
+    "present_pct": 98.46,
+    "slots": 9508,
+    "unusable": 20,
+    "unusable_pct": 0.21,
+    "unusable_reasons": {
+     "heart_rate_bpm # outside #": 9,
+     "respiratory_rate_per_min # outside #": 4,
+     "temperature_c # outside #": 7
+    }
+   }
+  },
+  "P2": {
+   "after_mapping": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F03": {
+      "missing": 0,
+      "present": 606,
+      "unusable": 6
+     },
+     "F04": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F06": {
+      "missing": 0,
+      "present": 600,
+      "unusable": 12
+     },
+     "F07": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F08": {
+      "missing": 6,
+      "present": 351,
+      "unusable": 0
+     },
+     "F09": {
+      "missing": 6,
+      "present": 351,
+      "unusable": 0
+     },
+     "F14": {
+      "missing": 2,
+      "present": 355,
+      "unusable": 0
+     },
+     "F18": {
+      "missing": 5,
+      "present": 352,
+      "unusable": 0
+     },
+     "F20": {
+      "missing": 9,
+      "present": 596,
+      "unusable": 7
+     },
+     "F21": {
+      "missing": 14,
+      "present": 594,
+      "unusable": 4
+     },
+     "F22": {
+      "missing": 17,
+      "present": 590,
+      "unusable": 5
+     },
+     "F24": {
+      "missing": 9,
+      "present": 603,
+      "unusable": 0
+     },
+     "F25": {
+      "missing": 14,
+      "present": 598,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 12,
+      "present": 600,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 10,
+      "present": 602,
+      "unusable": 0
+     }
+    },
+    "missing": 104,
+    "missing_pct": 1.11,
+    "present": 9246,
+    "present_pct": 98.53,
+    "slots": 9384,
+    "unusable": 34,
+    "unusable_pct": 0.36,
+    "unusable_reasons": {
+     "date of birth # is in the future": 6,
+     "heart_rate_bpm # outside #": 4,
+     "respiratory_rate_per_min # outside #": 5,
+     "temperature_c # outside #": 7,
+     "unit_unknown": 12
+    }
+   },
+   "as_received": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F03": {
+      "missing": 0,
+      "present": 606,
+      "unusable": 6
+     },
+     "F04": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F06": {
+      "missing": 0,
+      "present": 247,
+      "unusable": 365
+     },
+     "F07": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F08": {
+      "missing": 6,
+      "present": 351,
+      "unusable": 0
+     },
+     "F09": {
+      "missing": 6,
+      "present": 351,
+      "unusable": 0
+     },
+     "F14": {
+      "missing": 2,
+      "present": 355,
+      "unusable": 0
+     },
+     "F18": {
+      "missing": 5,
+      "present": 352,
+      "unusable": 0
+     },
+     "F20": {
+      "missing": 9,
+      "present": 417,
+      "unusable": 186
+     },
+     "F21": {
+      "missing": 14,
+      "present": 594,
+      "unusable": 4
+     },
+     "F22": {
+      "missing": 17,
+      "present": 590,
+      "unusable": 5
+     },
+     "F24": {
+      "missing": 9,
+      "present": 603,
+      "unusable": 0
+     },
+     "F25": {
+      "missing": 14,
+      "present": 598,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 12,
+      "present": 600,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 10,
+      "present": 602,
+      "unusable": 0
+     }
+    },
+    "missing": 104,
+    "missing_pct": 1.11,
+    "present": 6878,
+    "present_pct": 73.29,
+    "slots": 9384,
+    "unusable": 2402,
+    "unusable_pct": 25.6,
+    "unusable_reasons": {
+     "'F' is not an allowed sex value": 336,
+     "'M' is not an allowed sex value": 276,
+     "temperature_c # outside #": 6,
+     "unit_unknown": 12,
+     "unit_unmapped": 533,
+     "unmapped_code": 1224
+    }
+   }
+  },
+  "P3": {
+   "after_mapping": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 596,
+      "unusable": 16
+     },
+     "F03": {
+      "missing": 0,
+      "present": 606,
+      "unusable": 6
+     },
+     "F04": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F08": {
+      "missing": 7,
+      "present": 348,
+      "unusable": 2
+     },
+     "F09": {
+      "missing": 8,
+      "present": 345,
+      "unusable": 4
+     },
+     "F14": {
+      "missing": 12,
+      "present": 340,
+      "unusable": 5
+     },
+     "F18": {
+      "missing": 6,
+      "present": 348,
+      "unusable": 3
+     },
+     "F20": {
+      "missing": 16,
+      "present": 589,
+      "unusable": 7
+     },
+     "F21": {
+      "missing": 8,
+      "present": 597,
+      "unusable": 7
+     },
+     "F22": {
+      "missing": 12,
+      "present": 594,
+      "unusable": 6
+     },
+     "F24": {
+      "missing": 11,
+      "present": 592,
+      "unusable": 9
+     },
+     "F25": {
+      "missing": 12,
+      "present": 597,
+      "unusable": 3
+     },
+     "F26": {
+      "missing": 12,
+      "present": 595,
+      "unusable": 5
+     },
+     "F27": {
+      "missing": 7,
+      "present": 598,
+      "unusable": 7
+     }
+    },
+    "missing": 111,
+    "missing_pct": 1.18,
+    "present": 9193,
+    "present_pct": 97.96,
+    "slots": 9384,
+    "unusable": 80,
+    "unusable_pct": 0.85,
+    "unusable_reasons": {
+     "'see notes' is not an allowed respirator": 3,
+     "date of birth # is in the future": 6,
+     "heart_rate_bpm # outside #": 7,
+     "respiratory_rate_per_min # outside #": 6,
+     "temperature_c # outside #": 7,
+     "unmapped_code": 16
+    }
+   },
+   "as_received": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F02": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F03": {
+      "missing": 0,
+      "present": 606,
+      "unusable": 6
+     },
+     "F04": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F08": {
+      "missing": 7,
+      "present": 348,
+      "unusable": 2
+     },
+     "F09": {
+      "missing": 8,
+      "present": 345,
+      "unusable": 4
+     },
+     "F14": {
+      "missing": 12,
+      "present": 340,
+      "unusable": 5
+     },
+     "F18": {
+      "missing": 6,
+      "present": 348,
+      "unusable": 3
+     },
+     "F20": {
+      "missing": 16,
+      "present": 589,
+      "unusable": 7
+     },
+     "F21": {
+      "missing": 8,
+      "present": 597,
+      "unusable": 7
+     },
+     "F22": {
+      "missing": 12,
+      "present": 594,
+      "unusable": 6
+     },
+     "F24": {
+      "missing": 11,
+      "present": 592,
+      "unusable": 9
+     },
+     "F25": {
+      "missing": 12,
+      "present": 597,
+      "unusable": 3
+     },
+     "F26": {
+      "missing": 12,
+      "present": 595,
+      "unusable": 5
+     },
+     "F27": {
+      "missing": 7,
+      "present": 598,
+      "unusable": 7
+     }
+    },
+    "missing": 111,
+    "missing_pct": 1.18,
+    "present": 6761,
+    "present_pct": 72.05,
+    "slots": 9384,
+    "unusable": 2512,
+    "unusable_pct": 26.77,
+    "unusable_reasons": {
+     "'F' is not an allowed sex value": 280,
+     "'M' is not an allowed sex value": 332,
+     "heart_rate_bpm # outside #": 7,
+     "respiratory_rate_per_min # outside #": 6,
+     "temperature_c # outside #": 7,
+     "unmapped_code": 1836
+    }
+   }
+  },
+  "P4": {
+   "after_mapping": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F03": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F04": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F08": {
+      "missing": 3,
+      "present": 347,
+      "unusable": 2
+     },
+     "F09": {
+      "missing": 4,
+      "present": 346,
+      "unusable": 2
+     },
+     "F14": {
+      "missing": 10,
+      "present": 339,
+      "unusable": 3
+     },
+     "F18": {
+      "missing": 9,
+      "present": 341,
+      "unusable": 2
+     },
+     "F20": {
+      "missing": 8,
+      "present": 599,
+      "unusable": 5
+     },
+     "F21": {
+      "missing": 14,
+      "present": 591,
+      "unusable": 7
+     },
+     "F22": {
+      "missing": 270,
+      "present": 338,
+      "unusable": 4
+     },
+     "F24": {
+      "missing": 13,
+      "present": 588,
+      "unusable": 11
+     },
+     "F25": {
+      "missing": 612,
+      "present": 0,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 612,
+      "present": 0,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 11,
+      "present": 595,
+      "unusable": 6
+     }
+    },
+    "missing": 1566,
+    "missing_pct": 16.72,
+    "present": 7756,
+    "present_pct": 82.83,
+    "slots": 9364,
+    "unusable": 42,
+    "unusable_pct": 0.45,
+    "unusable_reasons": {
+     "'bright#ish' is not an allowed respirato": 3,
+     "'n/a??' is not an allowed mobility value": 3,
+     "'ok' is not an allowed mobility value": 3,
+     "heart_rate_bpm # outside #": 7,
+     "respiratory_rate_per_min # outside #": 4,
+     "temperature_c # outside #": 5
+    }
+   },
+   "as_received": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F03": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F04": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F08": {
+      "missing": 3,
+      "present": 347,
+      "unusable": 2
+     },
+     "F09": {
+      "missing": 4,
+      "present": 346,
+      "unusable": 2
+     },
+     "F14": {
+      "missing": 10,
+      "present": 339,
+      "unusable": 3
+     },
+     "F18": {
+      "missing": 9,
+      "present": 341,
+      "unusable": 2
+     },
+     "F20": {
+      "missing": 8,
+      "present": 599,
+      "unusable": 5
+     },
+     "F21": {
+      "missing": 14,
+      "present": 591,
+      "unusable": 7
+     },
+     "F22": {
+      "missing": 270,
+      "present": 338,
+      "unusable": 4
+     },
+     "F24": {
+      "missing": 13,
+      "present": 588,
+      "unusable": 11
+     },
+     "F25": {
+      "missing": 612,
+      "present": 0,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 612,
+      "present": 0,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 11,
+      "present": 595,
+      "unusable": 6
+     }
+    },
+    "missing": 1566,
+    "missing_pct": 16.72,
+    "present": 5920,
+    "present_pct": 63.22,
+    "slots": 9364,
+    "unusable": 1878,
+    "unusable_pct": 20.06,
+    "unusable_reasons": {
+     "'Female' is not an allowed sex value": 312,
+     "'Male' is not an allowed sex value": 300,
+     "heart_rate_bpm # outside #": 7,
+     "respiratory_rate_per_min # outside #": 4,
+     "temperature_c # outside #": 5,
+     "unmapped_code": 1224
+    }
+   }
+  },
+  "P5": {
+   "after_mapping": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F03": {
+      "missing": 0,
+      "present": 603,
+      "unusable": 9
+     },
+     "F04": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F08": {
+      "missing": 11,
+      "present": 344,
+      "unusable": 0
+     },
+     "F09": {
+      "missing": 6,
+      "present": 349,
+      "unusable": 0
+     },
+     "F14": {
+      "missing": 6,
+      "present": 349,
+      "unusable": 0
+     },
+     "F18": {
+      "missing": 1,
+      "present": 354,
+      "unusable": 0
+     },
+     "F20": {
+      "missing": 10,
+      "present": 600,
+      "unusable": 2
+     },
+     "F21": {
+      "missing": 15,
+      "present": 591,
+      "unusable": 6
+     },
+     "F22": {
+      "missing": 17,
+      "present": 586,
+      "unusable": 9
+     },
+     "F24": {
+      "missing": 15,
+      "present": 597,
+      "unusable": 0
+     },
+     "F25": {
+      "missing": 20,
+      "present": 592,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 17,
+      "present": 595,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 13,
+      "present": 599,
+      "unusable": 0
+     }
+    },
+    "missing": 131,
+    "missing_pct": 1.4,
+    "present": 9219,
+    "present_pct": 98.33,
+    "slots": 9376,
+    "unusable": 26,
+    "unusable_pct": 0.28,
+    "unusable_reasons": {
+     "date of birth # is in the future": 9,
+     "heart_rate_bpm # outside #": 6,
+     "respiratory_rate_per_min # outside #": 9,
+     "temperature_c # outside #": 2
+    }
+   },
+   "as_received": {
+    "by_field": {
+     "F01": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F02": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F03": {
+      "missing": 0,
+      "present": 603,
+      "unusable": 9
+     },
+     "F04": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F06": {
+      "missing": 0,
+      "present": 612,
+      "unusable": 0
+     },
+     "F07": {
+      "missing": 0,
+      "present": 0,
+      "unusable": 612
+     },
+     "F08": {
+      "missing": 11,
+      "present": 344,
+      "unusable": 0
+     },
+     "F09": {
+      "missing": 6,
+      "present": 349,
+      "unusable": 0
+     },
+     "F14": {
+      "missing": 6,
+      "present": 349,
+      "unusable": 0
+     },
+     "F18": {
+      "missing": 1,
+      "present": 354,
+      "unusable": 0
+     },
+     "F20": {
+      "missing": 10,
+      "present": 600,
+      "unusable": 2
+     },
+     "F21": {
+      "missing": 15,
+      "present": 591,
+      "unusable": 6
+     },
+     "F22": {
+      "missing": 17,
+      "present": 586,
+      "unusable": 9
+     },
+     "F24": {
+      "missing": 15,
+      "present": 597,
+      "unusable": 0
+     },
+     "F25": {
+      "missing": 20,
+      "present": 592,
+      "unusable": 0
+     },
+     "F26": {
+      "missing": 17,
+      "present": 595,
+      "unusable": 0
+     },
+     "F27": {
+      "missing": 13,
+      "present": 599,
+      "unusable": 0
+     }
+    },
+    "missing": 131,
+    "missing_pct": 1.4,
+    "present": 7383,
+    "present_pct": 78.74,
+    "slots": 9376,
+    "unusable": 1862,
+    "unusable_pct": 19.86,
+    "unusable_reasons": {
+     "'F' is not an allowed sex value": 297,
+     "'M' is not an allowed sex value": 315,
+     "date of birth # is in the future": 9,
+     "heart_rate_bpm # outside #": 6,
+     "respiratory_rate_per_min # outside #": 9,
+     "unmapped_code": 1224
+    }
+   }
+  }
+ },
+ "e3_notes": {
+  "denominator": "present + unusable + missing; not_applicable excluded; computed before any cutoff filtering (spec §21.1)",
+  "present_pct_at_cutoff_excluding_late_entries": {
+   "P1": 95.23,
+   "P2": 95.19,
+   "P3": 94.68,
+   "P4": 80.34,
+   "P5": 85.06
+  },
+  "required_features": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F14",
+   "F18",
+   "F20",
+   "F21",
+   "F22",
+   "F24",
+   "F25",
+   "F26",
+   "F27"
+  ],
+  "weekly_completion_v022": {
+   "P1": {
+    "min_completion_pct": 88.3,
+    "weeks": 78,
+    "weeks_below_90pct": 3
+   },
+   "P2": {
+    "min_completion_pct": 90.0,
+    "weeks": 79,
+    "weeks_below_90pct": 0
+   },
+   "P3": {
+    "min_completion_pct": 88.2,
+    "weeks": 78,
+    "weeks_below_90pct": 2
+   },
+   "P4": {
+    "min_completion_pct": 75.7,
+    "weeks": 79,
+    "weeks_below_90pct": 79
+   },
+   "P5": {
+    "min_completion_pct": 75.0,
+    "weeks": 79,
+    "weeks_below_90pct": 75
+   }
+  }
+ },
+ "e4_leakage": {
+  "excluded_by_practice": {
+   "P1": 358,
+   "P2": 352,
+   "P3": 354,
+   "P4": 277,
+   "P5": 1407
+  },
+  "excluded_share_pct": {
+   "P1": 2.79,
+   "P2": 2.74,
+   "P3": 2.75,
+   "P4": 2.16,
+   "P5": 10.95
+  },
+  "excluded_total": 2748,
+  "in_features_after_exclusion": 0
+ },
+ "e5_reproducibility": {
+  "reference_version_change": {
+   "changed_rows_match_expectation": true,
+   "columns_changed": [
+    "rr_dev_high"
+   ],
+   "expected_rows_cats_rr_above_36": 123,
+   "hash_changed": true,
+   "new_manifest_sha256": "cb09551c6d9f0b5a683536a94807f7fd3769c85d5f16b584ed9355d67e10467a",
+   "new_version": "0.2.0",
+   "old_manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+   "old_version": "0.1.0",
+   "only_rr_dev_columns_changed": true,
+   "rows": 2869,
+   "rows_with_rr_dev_changed": 123
+  },
+  "reproducibility": {
+   "identical": true,
+   "run1": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+   "run2": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081"
+  }
+ },
+ "e6_breed_fallback_dog_temperature": {
+  "crossbreed": {
+   "by_level": {
+    "6": 368
+   },
+   "n": 368,
+   "share_level_pct": {
+    "6": 100.0
+   }
+  },
+  "pedigree": {
+   "by_level": {
+    "2": 147,
+    "6": 943
+   },
+   "n": 1090,
+   "share_level_pct": {
+    "2": 13.5,
+    "6": 86.5
+   }
+  },
+  "unknown": {
+   "by_level": {
+    "6": 66
+   },
+   "n": 66,
+   "share_level_pct": {
+    "6": 100.0
+   }
+  }
+ },
+ "e7_capture_burden": {
+  "by_burden_raw": {
+   "0": 6,
+   "1": 15,
+   "2": 9,
+   "3": 5
+  },
+  "by_set": {
+   "M1": {
+    "features_raw": 13,
+    "features_with_derived": 17,
+    "raw_burden0": 4
+   },
+   "M2": {
+    "features_raw": 17,
+    "features_with_derived": 21,
+    "raw_burden0": 4
+   },
+   "M3": {
+    "features_raw": 35,
+    "features_with_derived": 41,
+    "raw_burden0": 6
+   }
+  },
+  "by_source_raw": {
+   "exam": 14,
+   "history": 13,
+   "pms": 8
+  },
+  "classification": "design (reference spec §10), not measured time",
+  "engineered_note": "6 engineered deviations need no entry of their own but derive from measurements that do",
+  "examination_findings": 14,
+  "history_questions": 13,
+  "measurement_or_scored_instrument": 5,
+  "n_engineered_features": 6,
+  "n_raw_features": 35,
+  "prefilled_for_confirmation": 2,
+  "read_directly_from_record": 6,
+  "sentence": "Of the 35 candidate features, 6 are read directly from the practice record and 2 are prefilled for confirmation; the remainder are 13 history questions and 14 examination findings, of which 5 require a measurement or scored instrument."
+ },
+ "e8_holdout": {
+  "classes": {
+   "H1": {
+    "detected_any": 15,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 13,
+     "practice_monitor": 0,
+     "row": 1,
+     "species": 2
+    },
+    "detected_row_only": 1,
+    "eligible": 13,
+    "eligible_note": "only animals with an earlier weight can be caught by the history layer",
+    "injected": 25,
+    "missed": 10,
+    "name": null,
+    "records": 25,
+    "unit": "values"
+   },
+   "H2": {
+    "detected_any": 0,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "detected_row_only": 0,
+    "injected": 24,
+    "missed": 24,
+    "name": null,
+    "records": 24,
+    "unit": "values"
+   },
+   "H3": {
+    "detected_any": 9,
+    "detected_by": {
+     "crossfield": 9,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "detected_row_only": 0,
+    "injected": 9,
+    "missed": 0,
+    "name": null,
+    "records": 9,
+    "unit": "assessments"
+   },
+   "H4": {
+    "detected_any": 0,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "detected_row_only": 0,
+    "injected": 4,
+    "missed": 4,
+    "monitor_evidence": {
+     "diff_with_offset": {
+      "2025-W30": 0.057,
+      "2025-W31": -0.021,
+      "2025-W32": -0.022,
+      "2025-W33": -0.078,
+      "2025-W34": 0.034,
+      "2025-W35": -0.007,
+      "2025-W36": 0.16,
+      "2025-W37": 0.09
+     },
+     "diff_without_offset": {
+      "2025-W30": -0.067,
+      "2025-W31": -0.264,
+      "2025-W32": -0.422,
+      "2025-W33": -0.58,
+      "2025-W34": -0.443,
+      "2025-W35": -0.407,
+      "2025-W36": -0.158,
+      "2025-W37": -0.042
+     },
+     "mean_shift_c": 0.325,
+     "min_diff_without_offset": -0.58,
+     "n_readings_offset": 31,
+     "threshold_c": 0.4,
+     "windows": [
+      "2025-W30",
+      "2025-W31",
+      "2025-W32",
+      "2025-W33",
+      "2025-W34",
+      "2025-W35",
+      "2025-W36",
+      "2025-W37"
+     ]
+    },
+    "name": null,
+    "records": 31,
+    "unit": "weeks",
+    "weeks_alerted": 0,
+    "weeks_injected": 4
+   },
+   "H5": {
+    "detected_any": 4,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 2,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 3
+    },
+    "detected_row_only": 0,
+    "injected": 5,
+    "missed": 1,
+    "name": null,
+    "records": 5,
+    "unit": "values"
+   },
+   "H6": {
+    "detected_any": 12,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 12,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "detected_row_only": 0,
+    "injected": 13,
+    "missed": 1,
+    "name": null,
+    "records": 13,
+    "unit": "assessments"
+   },
+   "H7": {
+    "by_bin": {
+     "42.5-43.0": {
+      "detected": 0,
+      "injected": 1
+     },
+     "43.0-43.5": {
+      "detected": 0,
+      "injected": 3
+     },
+     "43.5-44.0": {
+      "detected": 0,
+      "injected": 3
+     },
+     "44.0-44.5": {
+      "detected": 2,
+      "injected": 2
+     },
+     "44.5-45.0": {
+      "detected": 1,
+      "injected": 1
+     },
+     "45.0-45.5": {
+      "detected": 3,
+      "injected": 3
+     }
+    },
+    "detected_any": 6,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 6,
+     "species": 0
+    },
+    "detected_row_only": 6,
+    "injected": 13,
+    "missed": 7,
+    "name": null,
+    "records": 13,
+    "unit": "values"
+   }
+  },
+  "holdout_config": {
+   "file": "config/holdout_defects.yaml",
+   "last_commit": "63856063bd377f330535bd79f37a3554e1520cdb",
+   "replication_seed": 20260303,
+   "seed": 20260202,
+   "sha256": "6153bb0d15889685814afbb56a1036aa07baafc15f9d035904246b9fb0cf53d1"
+  },
+  "layer_flags": {
+   "crossfield": {
+    "flagged_in_holdout": 9,
+    "flagged_other": 4,
+    "flagged_total": 13
+   },
+   "history": {
+    "flagged_in_holdout": 28,
+    "flagged_other": 19,
+    "flagged_total": 47
+   },
+   "practice_monitor": {
+    "alert_windows": 3,
+    "alerts": [
+     {
+      "diff_c": -0.457,
+      "iso_week": "2025-W16",
+      "n": 46,
+      "practice_id": "P4"
+     },
+     {
+      "diff_c": -0.424,
+      "iso_week": "2025-W17",
+      "n": 47,
+      "practice_id": "P4"
+     },
+     {
+      "diff_c": -0.525,
+      "iso_week": "2025-W49",
+      "n": 33,
+      "practice_id": "P1"
+     }
+    ],
+    "windows_evaluated": 300
+   },
+   "row": {
+    "flagged_in_holdout": 12,
+    "flagged_other": 186,
+    "flagged_total": 198
+   },
+   "species": {
+    "flagged_in_holdout": 5,
+    "flagged_other": 0,
+    "flagged_total": 5
+   }
+  },
+  "replication": {
+   "H1": {
+    "detected_any": 11,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 10,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 1
+    },
+    "injected": 25,
+    "missed": 14,
+    "unit": "values"
+   },
+   "H2": {
+    "detected_any": 1,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 1,
+     "species": 0
+    },
+    "injected": 24,
+    "missed": 23,
+    "unit": "values"
+   },
+   "H3": {
+    "detected_any": 9,
+    "detected_by": {
+     "crossfield": 9,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "injected": 9,
+    "missed": 0,
+    "unit": "assessments"
+   },
+   "H4": {
+    "detected_any": 0,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "injected": 4,
+    "missed": 4,
+    "unit": "weeks"
+   },
+   "H5": {
+    "detected_any": 4,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 2,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 3
+    },
+    "injected": 5,
+    "missed": 1,
+    "unit": "values"
+   },
+   "H6": {
+    "detected_any": 13,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 13,
+     "practice_monitor": 0,
+     "row": 0,
+     "species": 0
+    },
+    "injected": 13,
+    "missed": 0,
+    "unit": "assessments"
+   },
+   "H7": {
+    "detected_any": 7,
+    "detected_by": {
+     "crossfield": 0,
+     "history": 0,
+     "practice_monitor": 0,
+     "row": 7,
+     "species": 0
+    },
+    "injected": 13,
+    "missed": 6,
+    "unit": "values"
+   }
+  },
+  "replication_seed": 20260303,
+  "seed": 20260202,
+  "thresholds_are_poc_choices": {
+   "V023": "HR < RR",
+   "V024": "|weight change| > 30% vs median of prior 365 days",
+   "V025": "temperature, HR and RR all equal to previous visit",
+   "V026": "cat > 12 kg; dog outside (0.5, 100.0) kg",
+   "monitor": "5-week window, >= 30 readings, |diff| > 0.4 C"
+  },
+  "validator_version": "1.0"
+ },
+ "e9_h4_placements": {
+  "ci_method": "Wilson, z = 1.959964",
+  "config_blob": "0111817d222711c9b87345812220829474073be3",
+  "config_blob_matches_committed": true,
+  "config_commit": "111353503c21579ab2e85e33f31bd58bcf3fcf8b",
+  "config_file": "config/exploratory_h4_placements.yaml",
+  "detection_grace_weeks": 1,
+  "duration_weeks": 4,
+  "min_readings_per_window": 30,
+  "monitors": {
+   "mean_0.4": {
+    "by_practice": {
+     "P1": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 8,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 9,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 7,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.626,
+     0.857
+    ],
+    "detected": 38,
+    "detection_rate": 0.76,
+    "false_alerts_per_100_windows": 1.0,
+    "median_weeks_to_alert": 4.0,
+    "placements": 50,
+    "statistic": "mean",
+    "threshold_c": 0.4,
+    "threshold_source": "fixed",
+    "windows_evaluated_clean": 300
+   },
+   "mean_cal": {
+    "by_practice": {
+     "P1": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 8,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 9,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 7,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.626,
+     0.857
+    ],
+    "detected": 38,
+    "detection_rate": 0.76,
+    "false_alerts_per_100_windows": 1.0,
+    "median_weeks_to_alert": 4.0,
+    "placements": 50,
+    "statistic": "mean",
+    "threshold_c": 0.4,
+    "threshold_source": "calibrated",
+    "windows_evaluated_clean": 300
+   },
+   "median_0.4": {
+    "by_practice": {
+     "P1": {
+      "detected": 6,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 9,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 9,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.762,
+     0.944
+    ],
+    "detected": 44,
+    "detection_rate": 0.88,
+    "false_alerts_per_100_windows": 0.0,
+    "median_weeks_to_alert": 4.0,
+    "placements": 50,
+    "statistic": "median",
+    "threshold_c": 0.4,
+    "threshold_source": "fixed",
+    "windows_evaluated_clean": 300
+   },
+   "median_cal": {
+    "by_practice": {
+     "P1": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 10,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.929,
+     1.0
+    ],
+    "detected": 50,
+    "detection_rate": 1.0,
+    "false_alerts_per_100_windows": 0.33,
+    "median_weeks_to_alert": 3.0,
+    "placements": 50,
+    "statistic": "median",
+    "threshold_c": 0.25,
+    "threshold_source": "calibrated",
+    "windows_evaluated_clean": 300
+   }
+  },
+  "note": "Specified after the pre-registered H4 result was seen; reported as exploratory drift-monitoring evidence.",
+  "offset_c": 0.6,
+  "placements": 50,
+  "seed": 20260404,
+  "species_midpoints_c": {
+   "cat": 38.65,
+   "dog": 38.35
+  },
+  "status": "exploratory",
+  "window_weeks": 5
+ },
+ "run": {
+  "clinical_reference_version": "0.1.0",
+  "dataset_id": "ds_poc_0001",
+  "manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+  "note": "Synthetic, Provet-shaped records. Engineering behaviour only: no clinical validity or performance claims.",
+  "provet_connection": false,
+  "synthetic": true
+ }
+}

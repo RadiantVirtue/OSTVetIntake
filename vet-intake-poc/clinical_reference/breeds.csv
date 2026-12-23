@@ -1,0 +1,33 @@
+venom_breed_code,name,species,expected_adult_weight_kg,size_class,brachycephalic,breed_type
+VB-D-LAB,Labrador Retriever,dog,30,large,false,pedigree
+VB-D-GSD,German Shepherd,dog,35,large,false,pedigree
+VB-D-GLD,Golden Retriever,dog,32,large,false,pedigree
+VB-D-COC,Cocker Spaniel,dog,14,medium,false,pedigree
+VB-D-SBT,Staffordshire Bull Terrier,dog,15,medium,false,pedigree
+VB-D-JRT,Jack Russell Terrier,dog,7,small,false,pedigree
+VB-D-BCO,Border Collie,dog,19,medium,false,pedigree
+VB-D-CHI,Chihuahua,dog,2.5,toy,false,pedigree
+VB-D-YKT,Yorkshire Terrier,dog,3,toy,false,pedigree
+VB-D-DAC,Dachshund,dog,9,small,false,pedigree
+VB-D-BEA,Beagle,dog,11,medium,false,pedigree
+VB-D-ROT,Rottweiler,dog,45,giant,false,pedigree
+VB-D-GDA,Great Dane,dog,60,giant,false,pedigree
+VB-D-SPR,Springer Spaniel,dog,20,medium,false,pedigree
+VB-D-WHT,West Highland White Terrier,dog,9,small,false,pedigree
+VB-D-PUG,Pug,dog,8,small,true,pedigree
+VB-D-FBD,French Bulldog,dog,12.5,medium,true,pedigree
+VB-D-BUL,Bulldog,dog,24,medium,true,pedigree
+VB-D-BOX,Boxer,dog,30,large,true,pedigree
+VB-D-SHI,Shih Tzu,dog,7,small,true,pedigree
+VB-D-XBR,Crossbreed (dog),dog,,,false,crossbreed
+VB-D-UNK,Unknown (dog),dog,,,false,unknown
+VB-C-DSH,Domestic Short Hair,cat,4.2,,false,crossbreed
+VB-C-DLH,Domestic Long Hair,cat,4.5,,false,crossbreed
+VB-C-PER,Persian,cat,4.5,,true,pedigree
+VB-C-EXO,Exotic Shorthair,cat,4.5,,true,pedigree
+VB-C-MCO,Maine Coon,cat,7,,false,pedigree
+VB-C-BSH,British Shorthair,cat,5.5,,false,pedigree
+VB-C-SIA,Siamese,cat,4,,false,pedigree
+VB-C-BEN,Bengal,cat,5,,false,pedigree
+VB-C-RAG,Ragdoll,cat,6,,false,pedigree
+VB-C-UNK,Unknown (cat),cat,,,false,unknown

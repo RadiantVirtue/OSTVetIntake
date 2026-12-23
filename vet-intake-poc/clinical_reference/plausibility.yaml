@@ -1,0 +1,8 @@
+# Plausibility bounds for rules V003-V007 and V002 (reference spec §14.4).
+weight_kg:                {rule: V003, lower: 0.05, upper: 120}
+temperature_c:            {rule: V004, lower: 30.0, upper: 44.0}
+heart_rate_bpm:           {rule: V005, lower: 20,   upper: 400}
+respiratory_rate_per_min: {rule: V006, lower: 4,    upper: 200}
+capillary_refill_s:       {rule: V007, lower: 0,    upper: 10}
+age_months:               {rule: V002, upper: 360}
+bcs_native:               {rule: V009, scales: {"5": [1, 5], "9": [1, 9]}}

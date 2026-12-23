@@ -1,0 +1,270 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: PYTHONPATH=src python -m intake.generate
+    deps:
+    - path: clinical_reference
+      hash: md5
+      md5: 047e59ae9ff8b663c8ec139eac302d4a.dir
+      size: 9428
+      nfiles: 7
+    - path: config/practices.yaml
+      hash: md5
+      md5: 43f7c8a92e129d726a5fa3a41a4a87a7
+      size: 1713
+    - path: src/intake/common.py
+      hash: md5
+      md5: 1b3e03d1eee03278f63b18425d05ac0d
+      size: 6347
+    - path: src/intake/dialects.py
+      hash: md5
+      md5: d9a6a448d779c15ea55c6ae70096fda5
+      size: 10368
+    - path: src/intake/generate.py
+      hash: md5
+      md5: 495a0818ab46c8f6064ae7f0234e67b8
+      size: 27826
+    - path: src/intake/reference.py
+      hash: md5
+      md5: dff8c6f65139c7a530d9581a808f2ce3
+      size: 3272
+    outs:
+    - path: data/ground_truth
+      hash: md5
+      md5: ca8fedf8e9b9ed07200f72ec1a22915d.dir
+      size: 484616
+      nfiles: 2
+    - path: data/raw
+      hash: md5
+      md5: b61206f106edc13c96d335316af33549.dir
+      size: 7301846
+      nfiles: 15
+  ingest:
+    cmd: PYTHONPATH=src python -m intake.adapter
+    deps:
+    - path: config/practices.yaml
+      hash: md5
+      md5: 43f7c8a92e129d726a5fa3a41a4a87a7
+      size: 1713
+    - path: data/raw
+      hash: md5
+      md5: b61206f106edc13c96d335316af33549.dir
+      size: 7301846
+      nfiles: 15
+    - path: src/intake/adapter.py
+      hash: md5
+      md5: 12e48e7522e7f7815b4d1b62af5d804a
+      size: 9222
+    - path: src/intake/common.py
+      hash: md5
+      md5: 1b3e03d1eee03278f63b18425d05ac0d
+      size: 6347
+    outs:
+    - path: data/canonical/ingest_log.json
+      hash: md5
+      md5: d39c38c7c2b56317b0cf712adab7ab5c
+      size: 16080
+    - path: data/canonical/ingested.parquet
+      hash: md5
+      md5: 1facf09f62599b6a465e6c67704b76d6
+      size: 1067659
+    - path: data/canonical/ingested_assessments.parquet
+      hash: md5
+      md5: 9775c373715dbcfa9fcb89c011256009
+      size: 273772
+  map:
+    cmd: PYTHONPATH=src python -m intake.mapping
+    deps:
+    - path: clinical_reference
+      hash: md5
+      md5: 047e59ae9ff8b663c8ec139eac302d4a.dir
+      size: 9428
+      nfiles: 7
+    - path: config/feature_dictionary.yaml
+      hash: md5
+      md5: a91a50f30499bcfc62bc64f946d1b0a8
+      size: 7915
+    - path: config/local_maps
+      hash: md5
+      md5: 1b19025fcdde99e61264b6ff809fda52.dir
+      size: 6523
+      nfiles: 20
+    - path: config/practices.yaml
+      hash: md5
+      md5: 43f7c8a92e129d726a5fa3a41a4a87a7
+      size: 1713
+    - path: data/canonical/ingested.parquet
+      hash: md5
+      md5: 1facf09f62599b6a465e6c67704b76d6
+      size: 1067659
+    - path: data/canonical/ingested_assessments.parquet
+      hash: md5
+      md5: 9775c373715dbcfa9fcb89c011256009
+      size: 273772
+    - path: src/intake/mapping.py
+      hash: md5
+      md5: 8253b1888d05b6673df5ff9ede0b8bfe
+      size: 11853
+    - path: src/intake/observations.py
+      hash: md5
+      md5: 76f2446bafdba467f0595536f991de39
+      size: 1474
+    outs:
+    - path: data/canonical/mapping_queue.csv
+      hash: md5
+      md5: c04cbc8616bc02d91b55594277a805ae
+      size: 176
+    - path: data/canonical/observations.parquet
+      hash: md5
+      md5: f85e763b088728a138eb5eb51ec13e6d
+      size: 3071431
+  validate:
+    cmd: PYTHONPATH=src python -m intake.validate
+    deps:
+    - path: clinical_reference
+      hash: md5
+      md5: 047e59ae9ff8b663c8ec139eac302d4a.dir
+      size: 9428
+      nfiles: 7
+    - path: config/feature_dictionary.yaml
+      hash: md5
+      md5: a91a50f30499bcfc62bc64f946d1b0a8
+      size: 7915
+    - path: data/canonical/ingested_assessments.parquet
+      hash: md5
+      md5: 9775c373715dbcfa9fcb89c011256009
+      size: 273772
+    - path: data/canonical/observations.parquet
+      hash: md5
+      md5: f85e763b088728a138eb5eb51ec13e6d
+      size: 3071431
+    - path: src/intake/validate.py
+      hash: md5
+      md5: 4c7eeef8af6165e0363ba06f83fd6ee2
+      size: 10229
+    outs:
+    - path: data/canonical/validated.parquet
+      hash: md5
+      md5: 00cbad236c9b65afd3965e977deeb9a7
+      size: 3072867
+    - path: data/canonical/validation_failures.parquet
+      hash: md5
+      md5: 0cc685698cd57195918c99a905e66325
+      size: 17351
+    - path: data/quarantine
+      hash: md5
+      md5: ddfe48bbe844c166b745c336f19b423c.dir
+      size: 23676
+      nfiles: 2
+  standardise:
+    cmd: PYTHONPATH=src python -m intake.standardise
+    deps:
+    - path: clinical_reference
+      hash: md5
+      md5: 047e59ae9ff8b663c8ec139eac302d4a.dir
+      size: 9428
+      nfiles: 7
+    - path: data/canonical/ingested_assessments.parquet
+      hash: md5
+      md5: 9775c373715dbcfa9fcb89c011256009
+      size: 273772
+    - path: data/canonical/validated.parquet
+      hash: md5
+      md5: 00cbad236c9b65afd3965e977deeb9a7
+      size: 3072867
+    - path: src/intake/reference.py
+      hash: md5
+      md5: dff8c6f65139c7a530d9581a808f2ce3
+      size: 3272
+    - path: src/intake/snapshot.py
+      hash: md5
+      md5: 9cb3e787c6e83b3619c5b865b20e9364
+      size: 4554
+    - path: src/intake/standardise.py
+      hash: md5
+      md5: e960cb1479caa7ddbed63d6e5d54c5db
+      size: 15142
+    outs:
+    - path: data/canonical/excluded_post_cutoff.parquet
+      hash: md5
+      md5: 2026410cb3394ad38f0f9f1a72fb01b2
+      size: 258151
+    - path: data/canonical/standardised.parquet
+      hash: md5
+      md5: 3945c747e95b0a281120a4fadd14814e
+      size: 357263
+  snapshot:
+    cmd: PYTHONPATH=src python -m intake.snapshot
+    deps:
+    - path: data/canonical/excluded_post_cutoff.parquet
+      hash: md5
+      md5: 2026410cb3394ad38f0f9f1a72fb01b2
+      size: 258151
+    - path: data/canonical/standardised.parquet
+      hash: md5
+      md5: 3945c747e95b0a281120a4fadd14814e
+      size: 357263
+    - path: data/canonical/validation_failures.parquet
+      hash: md5
+      md5: 0cc685698cd57195918c99a905e66325
+      size: 17351
+    - path: src/intake/snapshot.py
+      hash: md5
+      md5: 9cb3e787c6e83b3619c5b865b20e9364
+      size: 4554
+    outs:
+    - path: data/snapshots
+      hash: md5
+      md5: 31cacf81d71c8c637e03f09648679974.dir
+      size: 246569
+      nfiles: 2
+  report:
+    cmd: PYTHONPATH=src python -m intake.report
+    deps:
+    - path: data/canonical
+      hash: md5
+      md5: f5eb0e0e2ee5a1fd375b98f05a452475.dir
+      size: 8134750
+      nfiles: 9
+    - path: data/ground_truth
+      hash: md5
+      md5: ca8fedf8e9b9ed07200f72ec1a22915d.dir
+      size: 484616
+      nfiles: 2
+    - path: data/snapshots
+      hash: md5
+      md5: 31cacf81d71c8c637e03f09648679974.dir
+      size: 246569
+      nfiles: 2
+    - path: src/intake
+      hash: md5
+      md5: b1957fb982a14d6dd1ab4d1ed057dc51.dir
+      size: 319225
+      nfiles: 30
+    outs:
+    - path: data/experiments
+      hash: md5
+      md5: bd7cf82baa926c089a584a9e20056adb.dir
+      size: 4235793
+      nfiles: 14
+    - path: data/reports
+      hash: md5
+      md5: c403a47773f5cee3d4bc05c8d4b1bb21.dir
+      size: 28921
+      nfiles: 1
+    - path: figures/fig2_completeness.pdf
+      hash: md5
+      md5: e26f886c357cd5dcd54bdebe71b393ed
+      size: 18586
+    - path: figures/fig2_completeness.png
+      hash: md5
+      md5: 19018ba82ea080ada194e92c528df20a
+      size: 152643
+    - path: tables/table2_before_after.tex
+      hash: md5
+      md5: af8802f0828e57fd37dbcd8b2ad2f4d3
+      size: 853
+    - path: tables/table3_defects.tex
+      hash: md5
+      md5: 968e7b9ce790890194e0bb828c86a9a0
+      size: 939

@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Reproducibility and release-gate demonstration on synthetic placeholder labels (no performance is claimed). Hashes are the first 12 hex digits of the SHA-256 of the selected candidate's model files. The 50- and 216-case rows use sets drawn from all eligible rows, including development rows, to exercise the gate; they are not test-set evaluations.}
+\label{tab:s3repro}
+\begin{tabular}{p{5.6cm}p{7.4cm}}
+\toprule
+Item & Result \\
+\midrule
+Model hash, run 1 & \texttt{1af38d4605b5} \\
+Model hash, run 2 & \texttt{1af38d4605b5} (identical) \\
+Model hash, reference 0.1.0 $\rightarrow$ 0.2.0 & \texttt{bc2c19bd8b4b} (changed) \\
+Release gate, 50 urgent cases & BLOCKED: insufficient evidence (50 $<$ 150) \\
+Release gate, 216 urgent cases & gates evaluated (pass/fail only): evidence pass, L3 recall pass, L3$\rightarrow$L1 pass \\
+Promotion without approval tag & refused \\
+\bottomrule
+\end{tabular}
+\end{table}

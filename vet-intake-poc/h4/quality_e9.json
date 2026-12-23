@@ -1,0 +1,172 @@
+{
+ "e9_h4_placements": {
+  "ci_method": "Wilson, z = 1.959964",
+  "config_blob": "0111817d222711c9b87345812220829474073be3",
+  "config_blob_matches_committed": true,
+  "config_commit": "111353503c21579ab2e85e33f31bd58bcf3fcf8b",
+  "config_file": "config/exploratory_h4_placements.yaml",
+  "detection_grace_weeks": 1,
+  "duration_weeks": 4,
+  "min_readings_per_window": 30,
+  "monitors": {
+   "mean_0.4": {
+    "by_practice": {
+     "P1": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 8,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 9,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 7,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.626,
+     0.857
+    ],
+    "detected": 38,
+    "detection_rate": 0.76,
+    "false_alerts_per_100_windows": 1.0,
+    "median_weeks_to_alert": 4.0,
+    "placements": 50,
+    "statistic": "mean",
+    "threshold_c": 0.4,
+    "threshold_source": "fixed",
+    "windows_evaluated_clean": 300
+   },
+   "mean_cal": {
+    "by_practice": {
+     "P1": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 7,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 8,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 9,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 7,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.626,
+     0.857
+    ],
+    "detected": 38,
+    "detection_rate": 0.76,
+    "false_alerts_per_100_windows": 1.0,
+    "median_weeks_to_alert": 4.0,
+    "placements": 50,
+    "statistic": "mean",
+    "threshold_c": 0.4,
+    "threshold_source": "calibrated",
+    "windows_evaluated_clean": 300
+   },
+   "median_0.4": {
+    "by_practice": {
+     "P1": {
+      "detected": 6,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 9,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 9,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.762,
+     0.944
+    ],
+    "detected": 44,
+    "detection_rate": 0.88,
+    "false_alerts_per_100_windows": 0.0,
+    "median_weeks_to_alert": 4.0,
+    "placements": 50,
+    "statistic": "median",
+    "threshold_c": 0.4,
+    "threshold_source": "fixed",
+    "windows_evaluated_clean": 300
+   },
+   "median_cal": {
+    "by_practice": {
+     "P1": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P2": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P3": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P4": {
+      "detected": 10,
+      "placements": 10
+     },
+     "P5": {
+      "detected": 10,
+      "placements": 10
+     }
+    },
+    "ci95": [
+     0.929,
+     1.0
+    ],
+    "detected": 50,
+    "detection_rate": 1.0,
+    "false_alerts_per_100_windows": 0.33,
+    "median_weeks_to_alert": 3.0,
+    "placements": 50,
+    "statistic": "median",
+    "threshold_c": 0.25,
+    "threshold_source": "calibrated",
+    "windows_evaluated_clean": 300
+   }
+  },
+  "note": "Specified after the pre-registered H4 result was seen; reported as exploratory drift-monitoring evidence.",
+  "offset_c": 0.6,
+  "placements": 50,
+  "seed": 20260404,
+  "species_midpoints_c": {
+   "cat": 38.65,
+   "dog": 38.35
+  },
+  "status": "exploratory",
+  "window_weeks": 5
+ }
+}

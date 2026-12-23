@@ -1,0 +1,253 @@
+{
+ "feature_set": "M2",
+ "inputs": {
+  "clinical_reference_version": "0.1.0",
+  "code_commit": "111353503c21579ab2e85e33f31bd58bcf3fcf8b",
+  "dataset_manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+  "label_file_sha256": "bdce97e9a52e953e2535b462e9d9016bb6e6913b4d19a0ef9e487d8720896c4f",
+  "lockfile_sha256": "550fc1765763a222ce875ab322cccb8190d695cfb84a6d6cb3e3558e0101fac8",
+  "split_hash": "e3b9bc984e66b9a6b35a1540aaf850146b00f0c17bb170a57a86a0a63f208726"
+ },
+ "label_source": "synthetic_placeholder",
+ "note": "Synthetic placeholder labels. No accuracy or other performance figure is computed for reporting.",
+ "reference_change": {
+  "label_file_sha256_same": true,
+  "lineage_diff_run1_vs_run3": {
+   "M0": {
+    "inputs_changed": [
+     "clinical_reference_version",
+     "dataset_manifest_sha256"
+    ],
+    "outputs_changed": [
+     "artifact_sha256.rules.json",
+     "model_bundle_sha256"
+    ]
+   },
+   "M2-B-GBM": {
+    "inputs_changed": [
+     "clinical_reference_version",
+     "dataset_manifest_sha256"
+    ],
+    "outputs_changed": [
+     "artifact_sha256.calibration.json",
+     "artifact_sha256.meta.json",
+     "artifact_sha256.q2.txt",
+     "artifact_sha256.q2_meta.json",
+     "artifact_sha256.q3.txt",
+     "model_bundle_sha256",
+     "q2.n_trees"
+    ]
+   },
+   "M2-B-LR": {
+    "inputs_changed": [
+     "clinical_reference_version",
+     "dataset_manifest_sha256"
+    ],
+    "outputs_changed": [
+     "artifact_sha256.calibration.json",
+     "artifact_sha256.meta.json",
+     "artifact_sha256.q2.json",
+     "artifact_sha256.q3.json",
+     "model_bundle_sha256"
+    ]
+   }
+  },
+  "model_bundle_sha256": {
+   "M0": {
+    "after": "acf3a22bcb59946e3969de2a7fbddfbc66cea49011cb818773c9d6d5dd63a654",
+    "before": "17d8c6089cc8f134d32d2df1cecaf7d97a89a33b073815b5a90cbabd6cad0c34",
+    "changed": true
+   },
+   "M2-B-GBM": {
+    "after": "bc2c19bd8b4b3748f33faed1bd8bd24ce4867c65c34cd8f38809a9849f5350bf",
+    "before": "1af38d4605b568ab1dde27434d3f87fe0aa2cbffc488a8aceaac836e5a92328e",
+    "changed": true
+   },
+   "M2-B-LR": {
+    "after": "53812810a4981dbc445a1d42711d3bc6ddc34f0b3831d460029fc8827b3ed392",
+    "before": "116a3552f4de5a8b57609749e9aad8c696a815ef10d6ad5406785462157284a1",
+    "changed": true
+   }
+  },
+  "new_dataset_manifest_sha256": "cb09551c6d9f0b5a683536a94807f7fd3769c85d5f16b584ed9355d67e10467a",
+  "new_version": "0.2.0",
+  "old_dataset_manifest_sha256": "74de94ca730bd543d9312186aff284a3cb6520b080142ca2a0bcfa927e949081",
+  "old_version": "0.1.0",
+  "selected_new": "M2-B-GBM",
+  "split_hash_same": true
+ },
+ "registry": {
+  "model": "triage-M2-B-GBM",
+  "promotion_attempts": {
+   "approval_present_but_gates_not_passed": {
+    "message": "promotion refused: tag gates_passed is 'false', not 'true'",
+    "reasons": [
+     "tag gates_passed is 'false', not 'true'"
+    ],
+    "refused": true
+   },
+   "gates_passed_true_but_no_clinical_approval": {
+    "message": "promotion refused: tag clinical_approval is missing",
+    "reasons": [
+     "tag clinical_approval is missing"
+    ],
+    "refused": true
+   },
+   "selected_candidate_as_gated": {
+    "message": "promotion refused: tag gates_passed is 'false', not 'true'; tag clinical_approval is missing",
+    "reasons": [
+     "tag gates_passed is 'false', not 'true'",
+     "tag clinical_approval is missing"
+    ],
+    "refused": true
+   }
+  },
+  "stage": "candidate",
+  "tags": {
+   "gate_demo_50_urgent": "BLOCKED: insufficient evidence (50 < 150)",
+   "gate_demo_ge150_urgent": "PASS",
+   "gate_external_test": "BLOCKED: insufficient evidence (34 < 150)",
+   "gate_temporal_test": "BLOCKED: insufficient evidence (9 < 150)",
+   "gates_passed": "false",
+   "label_source": "synthetic_placeholder",
+   "stage": "candidate"
+  },
+  "version": 1
+ },
+ "release_gate": {
+  "demo_note": "Demo sets are drawn from all eligible rows, including development rows: they exercise the gate mechanism and are not evaluations.",
+  "demo_sets": {
+   "ge150": {
+    "gates": {
+     "evidence": "pass",
+     "l3_recall": "pass",
+     "l3_to_l1": "pass"
+    },
+    "n_true_l3": 216,
+    "not_evaluated": [
+     "l1_precision_error",
+     "review_rate",
+     "calibration",
+     "benefit",
+     "subgroups",
+     "engineering",
+     "prospective"
+    ],
+    "reason": "evaluated gates passed",
+    "status": "PASS"
+   },
+   "n50": {
+    "gates": {
+     "evidence": "fail"
+    },
+    "n_true_l3": 50,
+    "not_evaluated": [
+     "l1_precision_error",
+     "review_rate",
+     "calibration",
+     "benefit",
+     "subgroups",
+     "engineering",
+     "prospective"
+    ],
+    "reason": "BLOCKED: insufficient evidence (50 < 150)",
+    "status": "BLOCKED"
+   }
+  },
+  "gates_passed_tag": "false",
+  "real_test_sets": {
+   "external_test": {
+    "gates": {
+     "evidence": "fail"
+    },
+    "n_true_l3": 34,
+    "not_evaluated": [
+     "l1_precision_error",
+     "review_rate",
+     "calibration",
+     "benefit",
+     "subgroups",
+     "engineering",
+     "prospective"
+    ],
+    "reason": "BLOCKED: insufficient evidence (34 < 150)",
+    "status": "BLOCKED"
+   },
+   "temporal_test": {
+    "gates": {
+     "evidence": "fail"
+    },
+    "n_true_l3": 9,
+    "not_evaluated": [
+     "l1_precision_error",
+     "review_rate",
+     "calibration",
+     "benefit",
+     "subgroups",
+     "engineering",
+     "prospective"
+    ],
+    "reason": "BLOCKED: insufficient evidence (9 < 150)",
+    "status": "BLOCKED"
+   }
+  }
+ },
+ "representation": "B",
+ "reproducibility": {
+  "candidates": {
+   "M0": {
+    "files_identical": true,
+    "run1": "17d8c6089cc8f134d32d2df1cecaf7d97a89a33b073815b5a90cbabd6cad0c34",
+    "run2": "17d8c6089cc8f134d32d2df1cecaf7d97a89a33b073815b5a90cbabd6cad0c34"
+   },
+   "M2-B-GBM": {
+    "files_identical": true,
+    "run1": "1af38d4605b568ab1dde27434d3f87fe0aa2cbffc488a8aceaac836e5a92328e",
+    "run2": "1af38d4605b568ab1dde27434d3f87fe0aa2cbffc488a8aceaac836e5a92328e"
+   },
+   "M2-B-LR": {
+    "files_identical": true,
+    "run1": "116a3552f4de5a8b57609749e9aad8c696a815ef10d6ad5406785462157284a1",
+    "run2": "116a3552f4de5a8b57609749e9aad8c696a815ef10d6ad5406785462157284a1"
+   }
+  },
+  "identical": true,
+  "run_diff_run1_vs_run2": {
+   "M0": {
+    "inputs_changed": [],
+    "outputs_changed": []
+   },
+   "M2-B-GBM": {
+    "inputs_changed": [],
+    "outputs_changed": []
+   },
+   "M2-B-LR": {
+    "inputs_changed": [],
+    "outputs_changed": []
+   }
+  }
+ },
+ "selected_candidate": "M2-B-GBM",
+ "splits": {
+  "counts": {
+   "external_test": 583,
+   "removed_patient_overlap": 236,
+   "temporal_test": 137,
+   "train": 1501,
+   "validation": 412
+  },
+  "external_practices": [
+   "P5"
+  ],
+  "removed_patient_overlap": 236,
+  "temporal_from": "2026-04-01 16:47:44+00:00"
+ },
+ "synthetic": true,
+ "tracking_store": "local MLflow file store (managed MLflow in production)",
+ "versions": {
+  "lightgbm": "4.5.0",
+  "numpy": "2.0.2",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.5.2"
+ }
+}

@@ -1,0 +1,19 @@
+# E9: exploratory thermometer-offset placement analysis.
+# Specified AFTER the pre-registered H4 result (config/holdout_defects.yaml) was seen. Nothing in that file changes.
+analysis_id: E9_h4_placements
+status: exploratory            # specified after the pre-registered H4 result was seen
+seed: 20260404                 # new seed; not used anywhere else
+offset_c: 0.6
+duration_weeks: 4
+placements_per_practice: 10
+practices: [P1, P2, P3, P4, P5]
+measurement: temperature_c     # canonical degC, method = rectal only (auricular excluded)
+detection_grace_weeks: 1       # alert counts if it fires in the 4 offset weeks or the week after
+monitors:
+  mean_0.4:      {statistic: mean,   threshold_c: 0.4}
+  median_0.4:    {statistic: median, threshold_c: 0.4}
+  mean_cal:      {statistic: mean,   threshold: calibrated}
+  median_cal:    {statistic: median, threshold: calibrated}
+calibration_target_false_alerts_per_100_practice_weeks: 1.0
+window_weeks: 5
+min_readings_per_window: 30

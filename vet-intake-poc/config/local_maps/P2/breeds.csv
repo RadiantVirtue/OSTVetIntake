@@ -1,0 +1,33 @@
+local_value,canonical_code
+Labrador Retriever,VB-D-LAB
+German Shepherd,VB-D-GSD
+Golden Retriever,VB-D-GLD
+Cocker Spaniel,VB-D-COC
+Staffordshire Bull Terrier,VB-D-SBT
+Jack Russell Terrier,VB-D-JRT
+Border Collie,VB-D-BCO
+Chihuahua,VB-D-CHI
+Yorkshire Terrier,VB-D-YKT
+Dachshund,VB-D-DAC
+Beagle,VB-D-BEA
+Rottweiler,VB-D-ROT
+Great Dane,VB-D-GDA
+Springer Spaniel,VB-D-SPR
+West Highland White Terrier,VB-D-WHT
+Pug,VB-D-PUG
+French Bulldog,VB-D-FBD
+Bulldog,VB-D-BUL
+Boxer,VB-D-BOX
+Shih Tzu,VB-D-SHI
+Crossbreed (dog),VB-D-XBR
+Unknown (dog),VB-D-UNK
+Domestic Short Hair,VB-C-DSH
+Domestic Long Hair,VB-C-DLH
+Persian,VB-C-PER
+Exotic Shorthair,VB-C-EXO
+Maine Coon,VB-C-MCO
+British Shorthair,VB-C-BSH
+Siamese,VB-C-SIA
+Bengal,VB-C-BEN
+Ragdoll,VB-C-RAG
+Unknown (cat),VB-C-UNK

@@ -1,0 +1,55 @@
+# Five simulated practice "dialects" (design doc §5.2) and run-level settings.
+# `generator:` keys only affect how synthetic records are written; `pipeline:` keys are what
+# a data steward would configure per installation (reference spec §14.3).
+run:
+  reference_now: "2026-07-02T00:00:00Z"   # fixed "now" for V012, so runs are reproducible
+  window: {start: "2025-01-01", end: "2026-06-30"}
+  patients_per_practice: 300
+  consultations_per_practice: 600
+  dataset_id: ds_poc_0001
+
+defects:                     # design doc §5.3
+  duplicate_event_rate: 0.03
+  out_of_range_rate: 0.01
+  unit_missing_rate: 0.02
+  invalid_enum_rate: 0.01
+  future_dob_rate: 0.005
+  post_cutoff_rate: 0.05
+  two_animals_rate: 0.02
+  unmapped_breed_rate: 0.03
+
+practices:
+  P1:
+    label: Clean reference
+    generator: {species_style: canonical, sex_style: word}
+    pipeline:
+      default_units: {weight: kg, temperature: C}
+  P2:
+    label: Legacy units
+    generator:
+      weight_unit_share: {g: 0.40, lb: 0.20, kg: 0.40}
+      temp_f_share: 0.30
+      bcs_scale: "5"
+    pipeline:
+      default_units: {}      # no default: a weight with a missing unit is `invalid` (V011)
+  P3:
+    label: Local codes
+    generator: {invalid_enum_applies: true}
+    pipeline:
+      default_units: {weight: kg, temperature: C}
+  P4:
+    label: Sparse template
+    generator:
+      blank_items: [DEMEANOUR, HYDRATION]
+      item_share: {RR: 0.60}
+      invalid_enum_applies: true
+    pipeline:
+      default_units: {weight: kg, temperature: C}
+  P5:
+    label: Late entry
+    generator:
+      post_cutoff_rate: 0.20
+      auricular_share: 0.25
+      duplicate_event_rate: 0.05
+    pipeline:
+      default_units: {weight: kg, temperature: C}

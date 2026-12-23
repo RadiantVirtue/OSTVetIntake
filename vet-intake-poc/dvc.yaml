@@ -1,0 +1,92 @@
+# Run with the virtualenv active:  dvc repro      (equivalent to `make data pipeline report`)
+stages:
+  generate:
+    cmd: PYTHONPATH=src python -m intake.generate
+    deps:
+      - src/intake/generate.py
+      - src/intake/dialects.py
+      - src/intake/common.py
+      - src/intake/reference.py
+      - config/practices.yaml
+      - clinical_reference
+    outs:
+      - data/raw
+      - data/ground_truth
+  ingest:
+    cmd: PYTHONPATH=src python -m intake.adapter
+    deps:
+      - src/intake/adapter.py
+      - src/intake/common.py
+      - config/practices.yaml
+      - data/raw
+    outs:
+      - data/canonical/ingested.parquet
+      - data/canonical/ingested_assessments.parquet
+      - data/canonical/ingest_log.json
+  map:
+    cmd: PYTHONPATH=src python -m intake.mapping
+    deps:
+      - src/intake/mapping.py
+      - src/intake/observations.py
+      - config/local_maps
+      - config/feature_dictionary.yaml
+      - config/practices.yaml
+      - clinical_reference
+      - data/canonical/ingested.parquet
+      - data/canonical/ingested_assessments.parquet
+    outs:
+      - data/canonical/observations.parquet
+      - data/canonical/mapping_queue.csv
+  validate:
+    cmd: PYTHONPATH=src python -m intake.validate
+    deps:
+      - src/intake/validate.py
+      - clinical_reference
+      - config/feature_dictionary.yaml
+      - data/canonical/observations.parquet
+      - data/canonical/ingested_assessments.parquet
+    outs:
+      - data/canonical/validated.parquet
+      - data/canonical/validation_failures.parquet
+      - data/quarantine
+  standardise:        # applies the cutoff filter (V014) first, then derives features from what remains
+    cmd: PYTHONPATH=src python -m intake.standardise
+    deps:
+      - src/intake/standardise.py
+      - src/intake/snapshot.py
+      - src/intake/reference.py
+      - clinical_reference
+      - data/canonical/validated.parquet
+      - data/canonical/ingested_assessments.parquet
+    outs:
+      - data/canonical/standardised.parquet
+      - data/canonical/excluded_post_cutoff.parquet
+  snapshot:
+    cmd: PYTHONPATH=src python -m intake.snapshot
+    deps:
+      - src/intake/snapshot.py
+      - data/canonical/standardised.parquet
+      - data/canonical/validation_failures.parquet
+      - data/canonical/excluded_post_cutoff.parquet
+    outs:
+      - data/snapshots
+  report:
+    cmd: PYTHONPATH=src python -m intake.report
+    deps:
+      - src/intake
+      - data/snapshots
+      - data/canonical
+      - data/ground_truth
+    outs:
+      - data/reports
+      - data/experiments
+      - figures/fig2_completeness.png:
+          cache: false
+      - figures/fig2_completeness.pdf:
+          cache: false
+      - figures/fig1_pipeline.png:
+          cache: false
+      - figures/fig1_pipeline.pdf:
+          cache: false
+      - tables/table2_defects.tex:
+          cache: false

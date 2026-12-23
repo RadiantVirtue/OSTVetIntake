@@ -1,0 +1,86 @@
+local_value,canonical_code
+Lab,VB-D-LAB
+Labrador Retriver,VB-D-LAB
+Labrador,VB-D-LAB
+labrador retreiver,VB-D-LAB
+GSD,VB-D-GSD
+German Shepard,VB-D-GSD
+Alsatian,VB-D-GSD
+Golden,VB-D-GLD
+Golden Retreiver,VB-D-GLD
+Goldie,VB-D-GLD
+Cocker,VB-D-COC
+Cocker Spainel,VB-D-COC
+Staffy,VB-D-SBT
+Staffie,VB-D-SBT
+Staffordshire Bull Terrer,VB-D-SBT
+JRT,VB-D-JRT
+Jack Russel,VB-D-JRT
+Jack Russell,VB-D-JRT
+B Collie,VB-D-BCO
+Border Colie,VB-D-BCO
+Collie,VB-D-BCO
+Chi,VB-D-CHI
+Chihuahau,VB-D-CHI
+Chiwawa,VB-D-CHI
+Yorkie,VB-D-YKT
+Yorkshire Terrer,VB-D-YKT
+Doxie,VB-D-DAC
+Dachsund,VB-D-DAC
+Sausage dog,VB-D-DAC
+Beagel,VB-D-BEA
+Beagle,VB-D-BEA
+Rottie,VB-D-ROT
+Rotweiler,VB-D-ROT
+GD,VB-D-GDA
+Great Dain,VB-D-GDA
+Springer,VB-D-SPR
+Springer Spainel,VB-D-SPR
+English Springer,VB-D-SPR
+Westie,VB-D-WHT
+West Highland Terrier,VB-D-WHT
+Westy,VB-D-WHT
+Pug,VB-D-PUG
+Pugg,VB-D-PUG
+Frenchie,VB-D-FBD
+French Bull Dog,VB-D-FBD
+F Bulldog,VB-D-FBD
+Bull Dog,VB-D-BUL
+English Bulldog,VB-D-BUL
+Bulldog,VB-D-BUL
+Boxer,VB-D-BOX
+Boxxer,VB-D-BOX
+Shih-tzu,VB-D-SHI
+Shitzu,VB-D-SHI
+Shi Tzu,VB-D-SHI
+Cross,VB-D-XBR
+Crossbreed,VB-D-XBR
+Mixed breed,VB-D-XBR
+Unknown dog,VB-D-UNK
+Unk dog,VB-D-UNK
+Not known,VB-D-UNK
+DSH,VB-C-DSH
+Moggy,VB-C-DSH
+Short hair,VB-C-DSH
+Domestic SH,VB-C-DSH
+DLH,VB-C-DLH
+Long hair,VB-C-DLH
+Domestic LH,VB-C-DLH
+Persian,VB-C-PER
+Persion,VB-C-PER
+Exotic,VB-C-EXO
+Exotic SH,VB-C-EXO
+Maine Coon,VB-C-MCO
+Main Coon,VB-C-MCO
+MC,VB-C-MCO
+BSH,VB-C-BSH
+British Short Hair,VB-C-BSH
+Siamese,VB-C-SIA
+Siamise,VB-C-SIA
+Bengal,VB-C-BEN
+Benghal,VB-C-BEN
+Ragdoll,VB-C-RAG
+Rag doll,VB-C-RAG
+Unknown cat,VB-C-UNK
+Unk cat,VB-C-UNK
+Cat unknown,VB-C-UNK

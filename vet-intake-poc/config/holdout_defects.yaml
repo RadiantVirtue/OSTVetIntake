@@ -1,0 +1,13 @@
+# Held-out defect classes (feedback doc §2). Read ONLY by generate.py (a test enforces this).
+# Written before any detector was added, so the validator was not shaped around these classes.
+# seed: main holdout run; replication_seed: fresh draw for checking that results are not instance-specific.
+seed: 20260202
+replication_seed: 20260303
+classes:
+  H1: {name: "Weight in lb recorded as kg",          rate: 0.01,  factor: 2.20462}
+  H2: {name: "Digit transposition in temperature",    rate: 0.01}
+  H3: {name: "Heart rate and respiratory rate swapped", rate: 0.005}
+  H4: {name: "Thermometer offset at one practice",    practice: P1, iso_year: 2025, iso_weeks: [30, 31, 32, 33], offset_c: 0.6}
+  H5: {name: "Wrong-patient weight (dog weight on a cat record)", rate: 0.005}
+  H6: {name: "Copy-forward of previous vital signs",  rate: 0.02}
+  H7: {name: "Near-boundary implausible temperature", rate: 0.005, low_c: 42.5, high_c: 45.5}

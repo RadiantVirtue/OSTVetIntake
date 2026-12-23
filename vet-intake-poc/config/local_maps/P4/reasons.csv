@@ -1,0 +1,19 @@
+local_value,canonical_code
+Vaccination,VPC-VAX
+Health check,VPC-CHK
+Post-op recheck,VPC-RCK
+Weight clinic,VPC-WGT
+Vomiting,VPC-VOM
+Vomiting and diarrhoea,VPC-VD
+Breathing difficulty,VPC-RSP
+Urinary problem,VPC-URI
+Skin/ear,VPC-SKN
+Eye problem,VPC-EYE
+Lameness,VPC-LAM
+Neurological,VPC-NEU
+Unwell,VPC-UNW
+Wound,VPC-WND
+Dental,VPC-DEN
+Reproductive,VPC-REP
+Behaviour,VPC-BEH
+Other,VPC-OTH
